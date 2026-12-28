@@ -1,0 +1,5 @@
+﻿- NEVER scan node_modules/, .next/, out/, public/, *.lock, or package-lock.json.
+- Edit/read ONLY the exact Target files listed in the prompt.
+- Skip Browser App Tester unless explicitly requested.
+- Output production-ready code only; reply with a brief bulleted file-diff summary (no long explanations).
+- Enforce TypeScript strict mode (no `any`), GPU-safe animations only, and SSR-safe client boundaries.

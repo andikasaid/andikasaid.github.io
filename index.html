@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Andika Said — Full Stack Developer</title>
+  <meta name="description" content="Portofolio Andika Said — Full Stack Developer, lulusan D3 Manajemen Informatika Politeknik Astra (ASTRAtech). Membangun sistem web full-stack, backend, Decision Support System, dan infrastruktur jaringan." />
+  <meta name="author" content="Andika Said" />
+  <meta name="theme-color" content="#0B0D0E" />
+  <link rel="canonical" href="https://andikasaid.github.io/" />
+
+  <!-- Open Graph (WA / LinkedIn / Discord preview) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Andika Said" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:url" content="https://andikasaid.github.io/" />
+  <meta property="og:title" content="Andika Said — Full Stack Developer" />
+  <meta property="og:description" content="Lulusan D3 Manajemen Informatika Politeknik Astra. Fokus di pengembangan web full-stack, backend, DSS, dan networking MikroTik." />
+  <meta property="og:image" content="https://andikasaid.github.io/assets/og-preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Andika Said — Full Stack Developer Portfolio" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Andika Said — Full Stack Developer" />
+  <meta name="twitter:description" content="Full Stack Developer · D3 Manajemen Informatika Politeknik Astra · Web, Backend, DSS & Networking." />
+  <meta name="twitter:image" content="https://andikasaid.github.io/assets/og-preview.png" />
+
+  <!-- Favicon (Industrial Charcoal + Signal Emerald) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%230B0D0E' stroke='%2310B981' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='26' font-family='monospace' font-weight='700' fill='%23ECEEEB' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E" />
+
+  
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e9e5ff;--ink:#1d1445;--paper:#fbfaff;--o:#ff6a3d;--v:#6b4eff;--y:#ffd43b}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:'Bricolage Grotesque',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden}
+a{color:inherit}section{max-width:1100px;margin:auto;padding:90px 22px}
+h2{font-size:clamp(32px,6vw,64px);font-weight:800;line-height:1;margin-bottom:32px}
+nav{position:fixed;z-index:9;bottom:14px;left:50%;translate:-50%;display:flex;gap:4px;background:var(--ink);color:#fff;padding:6px;border-radius:40px;white-space:nowrap}
+nav a{text-decoration:none;padding:7px 12px;border-radius:30px;font-size:14px}nav a:hover{background:var(--v)}
+#hero{position:relative;height:100svh;min-height:560px;max-width:none;padding:0;display:grid;place-content:center;text-align:center}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}
+#hero div{position:relative;pointer-events:none;padding:20px}#hero a,#hero button{pointer-events:auto}
+h1{font-size:clamp(64px,17vw,200px);font-weight:800;line-height:.85}
+h1 i{display:inline-block;font-style:normal;transition:translate .25s,rotate .25s;pointer-events:auto}
+.btn{display:inline-block;margin:6px;padding:12px 22px;border-radius:40px;border:2px solid var(--ink);background:var(--paper);color:var(--ink);font:600 15px inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:translate .15s}
+.btn:hover{background:var(--y)}
+.run{overflow:hidden;background:var(--ink);color:var(--y);font-size:28px;font-weight:600;padding:14px 0;rotate:-2deg;scale:1.04;white-space:nowrap}
+.run p{display:inline-block;animation:run 22s linear infinite}@keyframes run{to{translate:-50% 0}}
+.proj{position:sticky;background:var(--paper);border:2px solid var(--ink);border-radius:28px;padding:30px;margin-bottom:40px;min-height:300px;cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit;display:block;transition:rotate .3s}
+.proj:hover{rotate:-1deg}.proj h3{font-size:clamp(28px,5vw,52px);line-height:1.05;margin:8px 0 14px}.proj p{max-width:620px}
+.proj:nth-child(2){background:var(--y)}.proj:nth-child(3){background:var(--v);color:#fff}.proj:nth-child(4){background:var(--o)}.proj:nth-child(5){background:var(--ink);color:#fff}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}.tags span{border:1px solid;border-radius:20px;padding:2px 11px;font-size:13px}
+#pit{position:relative;height:440px;border:2px dashed var(--ink);border-radius:28px;overflow:hidden}
+.chip{position:absolute;left:0;top:0;padding:8px 15px;border-radius:30px;background:var(--paper);border:2px solid var(--ink);font-weight:600;cursor:grab;user-select:none;touch-action:none;white-space:nowrap}
+#line{position:relative;padding-left:34px}#line:before,#fill{content:"";position:absolute;left:6px;top:0;width:4px;height:100%;background:#cfc7ff}
+#fill{background:var(--o);transform-origin:top;transform:scaleY(0)}
+.job{position:relative;padding-bottom:44px;opacity:.35;transition:opacity .3s,translate .3s;translate:14px}.job.on{opacity:1;translate:0}
+.job:before{content:"";position:absolute;left:-36px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--ink)}.job.on:before{background:var(--o)}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.flip{height:170px;perspective:900px;border:0;background:none;font:inherit;color:var(--ink);cursor:pointer}
+.flip span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s}
+.flip:hover span,.flip.on span{transform:rotateY(180deg)}
+.flip b,.flip em{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;border:2px solid var(--ink);background:var(--paper);padding:18px;display:grid;place-content:center;font-style:normal;font-size:17px}
+.flip em{transform:rotateY(180deg);background:var(--ink);color:#fff;font-size:13px}
+dialog{margin:auto;width:min(680px,94vw);max-height:88vh;border:2px solid var(--ink);border-radius:24px;padding:26px;background:var(--paper);color:var(--ink)}
+dialog[open]{animation:pop .3s}@keyframes pop{from{scale:.85;opacity:0}}dialog::backdrop{background:#1d1445aa}dialog img{width:100%;border-radius:12px;margin:12px 0}
+dialog p{margin:10px 0}footer{text-align:center;padding:20px 20px 90px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head><body>
+<nav><a href="#proyek">Proyek</a><a href="#stack">Stack</a><a href="#jejak">Jejak</a><a href="#sertif">Sertifikat</a><a href="#kontak">Kontak</a></nav>
+<section id="hero"><canvas></canvas><div><h1 aria-label="Andika Said">ANDIKA<br>SAID</h1>
+<p>Full Stack Developer dari Bekasi. Ngoding sistemnya, nyambungin jaringannya.<br><small>Sentuh atau klik latar buat kirim paket data.</small></p>
+<a class="btn" href="#proyek">Lihat proyek</a><a class="btn" href="CV%20Andika%20Said%20CDC.pdf" download>Unduh CV</a></div></section>
+<div class="run" aria-hidden="true"><p></p></div>
+<section id="proyek"><h2>Yang udah gue bangun</h2><div id="P"></div></section>
+<section id="stack"><h2>Lempar-lempar stack gue</h2><div id="pit"></div></section>
+<section id="jejak"><h2>Jejak</h2><div id="line"><div id="fill"></div></div></section>
+<section id="sertif"><h2>12 sertifikat</h2><div class="certs" id="C"></div></section>
+<section id="kontak"><h2>Ada proyek atau lowongan?</h2>
+<a class="btn" href="mailto:andikasaid88@gmail.com">andikasaid88@gmail.com</a><button class="btn" id="copy">Salin email</button>
+<a class="btn" href="https://www.linkedin.com/in/andika-said-413289326">LinkedIn</a><a class="btn" href="https://github.com/andikasaid">GitHub</a><a class="btn" href="https://instagram.com/andhsayyeid">Instagram</a></section>
+<footer>© 2026 Andika Said</footer><dialog></dialog>
+<script>
+const PROJECTS = [
+        {
+          id: 'inventory-dss',
+          index: '01',
+          category: 'data',
+          featured: true,
+          status: 'Selesai',
+          isLive: true,
+          period: 'Feb – Jul 2026',
+          company: 'PT Suryaraya Rubberindo Industries · Magang',
+          title: 'Inventory DSS',
+          summary: 'Decision Support System berbasis Python dan Streamlit yang dibangun end-to-end untuk membantu optimasi stok dan kestabilan jadwal produksi.',
+          role: 'Full Stack Developer',
+          problem: 'Perencanaan ketersediaan stok membutuhkan analisis cepat agar tidak mengganggu ritme produksi.',
+          solution: 'Membangun aplikasi secara menyeluruh mulai dari pemrosesan data Pandas, logika pendukung keputusan, hingga antarmuka analitik interaktif menggunakan Streamlit.',
+          output: 'Diselesaikan sebagai bagian dari program magang 6 bulan (Feb – Jul 2026).',
+          tags: ['Python', 'Streamlit', 'Pandas', 'DSS'],
+          aside: [
+            { k: 'STATUS', v: 'Selesai', accent: true },
+            { k: 'PERAN', v: 'Full Stack Developer' },
+            { k: 'PERIODE', v: 'Feb – Jul 2026' },
+            { k: 'STACK', v: 'Python · Streamlit' }
+          ],
+          images: ['assets/projects/inventory-dss-1.png'],
+          privateNote: 'Kode & data internal perusahaan (NDA).',
+          links: []
+        },
+        {
+          id: 'gs-medical-care',
+          index: '02',
+          category: 'web',
+          featured: false,
+          status: 'Selesai',
+          isLive: false,
+          period: 'Mei – Okt 2025',
+          company: 'PT GS Battery',
+          title: 'GS Medical Care',
+          summary: 'Aplikasi web manajemen Medical Check-Up (MCU) dan rekam medis karyawan dengan fitur OCR, unggahan Excel, dan dasbor analitik.',
+          role: 'Backend Developer',
+          problem: 'Input dan rekap hasil MCU karyawan secara manual lambat dan rentan kesalahan pencatatan.',
+          solution: 'Membangun logika backend ASP.NET MVC dan skema database SQL Server untuk pemrosesan dokumen OCR, validasi bulk import Excel, serta penyediaan data analitik kesehatan.',
+          output: 'Digunakan dalam kolaborasi proyek industri PT GS Battery.',
+          tags: ['.NET MVC', 'C#', 'SQL Server', 'OCR'],
+          images: ['assets/projects/gs-medical-care-1.png'],
+          privateNote: 'Sistem internal perusahaan — repository tidak publik.',
+          links: []
+        },
+        {
+          id: 'chatbot-askmi',
+          index: '03',
+          category: 'mobile',
+          featured: false,
+          status: 'Selesai',
+          isLive: false,
+          period: 'Mei – Okt 2025',
+          company: 'Politeknik Astra',
+          title: 'Chatbot ASKMI',
+          summary: 'Platform manajemen bot Telegram berbasis web dengan penjadwalan pesan kustom dan otomasi kegiatan organisasi.',
+          role: 'Web & Bot Developer',
+          problem: 'Penyebaran pengumuman kegiatan organisasi sering terlambat atau tidak terjadwal rapi.',
+          solution: 'Merancang panel web admin terhubung ke Telegram Bot API untuk penjadwalan siaran dan pengelolaan informasi.',
+          output: 'Digunakan untuk kebutuhan otomasi informasi internal prodi/organisasi.',
+          tags: ['Web', 'Telegram API', 'Automation'],
+          images: ['assets/projects/chatbot-askmi-1.png'],
+          links: []
+        },
+        {
+          id: 'pmb-chatbot',
+          index: '04',
+          category: 'web',
+          featured: false,
+          status: 'Selesai',
+          isLive: false,
+          period: 'Sep 2024 – Feb 2025',
+          company: 'Politeknik Astra',
+          title: 'PMB Chatbot',
+          summary: 'Sistem web terintegrasi untuk cek kelulusan dan informasi Penerimaan Mahasiswa Baru (PMB) secara real-time.',
+          role: 'Full Stack Developer',
+          problem: 'Calon mahasiswa membutuhkan akses cepat untuk mengecek informasi pendaftaran dan status kelulusan.',
+          solution: 'Membangun antarmuka web dan alur chatbot responsif guna melayani pertanyaan berulang serta pengecekan data real-time.',
+          output: 'Proyek terapan akademik Politeknik Astra.',
+          tags: ['Web', 'Chatbot', 'Database'],
+          images: ['assets/projects/pmb-chatbot-1.png'],
+          links: []
+        },
+        {
+          id: 'laundry-system',
+          index: '05',
+          category: 'mobile',
+          featured: false,
+          status: 'Selesai',
+          isLive: false,
+          period: 'Mei – Jul 2025',
+          company: 'Politeknik Astra',
+          title: 'Laundry System',
+          summary: 'Aplikasi Android untuk manajemen transaksi dan status layanan laundry dengan penyimpanan lokal SQLite.',
+          role: 'Android Developer',
+          problem: 'Pencatatan order laundry skala kecil masih rawan tercecer tanpa sistem lokal offline-first.',
+          solution: 'Membangun aplikasi Android native dengan operasi CRUD lengkap dan basis data lokal SQLite agar tetap berjalan tanpa koneksi internet.',
+          output: 'Berjalan penuh offline di perangkat Android.',
+          tags: ['Android', 'Java', 'SQLite'],
+          images: ['assets/projects/laundry-system-1.png'],
+          links: []
+        }
+      ];
+
+      /* Single Source of Truth — 12 Unique Verified Certifications (no duplicate #13) */
+      const CERTS = [
+        {
+          id: 'cert-mikrotik',
+          featured: true,
+          tier: 'INDUSTRY CERT',
+          title: 'MikroTik Certified Network Associate (MTCNA)',
+          org: 'MikroTik',
+          date: 'Des 2025 – Des 2028',
+          credId: 'No. 2512NA1105',
+          desc: 'Sertifikasi resmi kompetensi jaringan komputer dan konfigurasi MikroTik RouterOS (routing, firewall, NAT, wireless, bandwidth management).',
+          tags: ['MikroTik RouterOS', 'Networking', 'MTCNA'],
+          images: ['assets/certs/cert-mikrotik-mtcna.jpg']
+        },
+        {
+          id: 'cert-qcc',
+          featured: true,
+          tier: 'ACHIEVEMENT',
+          title: 'Lomba QCC NovaSTECH 2025',
+          org: 'Politeknik Astra',
+          date: '15 Mei 2025',
+          credId: 'Peserta Kompetisi',
+          desc: 'Sertifikat partisipasi kompetisi Quality Control Circle (QCC) NovaSTECH 2025 di lingkungan Politeknik Astra.',
+          tags: ['Quality Control', 'Problem Solving', 'Teamwork'],
+          images: ['assets/certs/cert-lomba-qcc.jpg']
+        },
+        {
+          id: 'cert-pnetlab',
+          featured: true,
+          tier: 'PRACTICAL LAB',
+          title: 'Simulasi Jaringan dengan PNETLab',
+          org: 'ID-Networkers',
+          date: 'Sep 2025',
+          credId: 'IDN-1758123894-4357-33357',
+          desc: 'Pelatihan praktik simulasi topologi dan perangkat jaringan menggunakan PNETLab.',
+          tags: ['PNETLab', 'Network Simulation'],
+          images: ['assets/certs/cert-belajar-simulasi-jaringan-dengan-pnetlab.jpg']
+        },
+        {
+          id: 'cert-network-fundamental',
+          featured: false,
+          title: 'Network Fundamental',
+          org: 'Aguna Course',
+          date: 'Sep 2025',
+          credId: 'AC-555-23291893-72',
+          desc: 'Sertifikat pengelolaan jaringan dasar dan simulasi topologi.',
+          tags: ['Pengelolaan Jaringan', 'Network Simulation'],
+          images: ['assets/certs/cert-network-fundamental.jpg']
+        },
+        {
+          id: 'cert-python',
+          featured: false,
+          title: 'Python Fundamental',
+          org: 'Aguna Course',
+          date: 'Sep 2025',
+          credId: 'AC-521-85480893-59',
+          desc: 'Sertifikat dasar pemrograman Python untuk otomasi dan pengolahan data.',
+          tags: ['Python', 'Programming Dasar'],
+          images: ['assets/certs/cert-python-fundamental.jpg']
+        },
+        {
+          id: 'cert-vm-fundamental',
+          featured: false,
+          title: 'Virtual Machine Fundamental',
+          org: 'Aguna Course',
+          date: 'Sep 2025',
+          credId: 'AC-920-11280517-73',
+          desc: 'Sertifikat konsep virtualisasi dan manajemen Virtual Machine.',
+          tags: ['Virtual Machine'],
+          images: ['assets/certs/cert-virtual-machine-fundamental.jpg']
+        },
+        {
+          id: 'cert-mikrotik-dasar',
+          featured: false,
+          title: 'MikroTik Dasar',
+          org: 'ID-Networkers',
+          date: 'Sep 2025 – Sep 2028',
+          credId: 'ID-Networkers Course',
+          desc: 'Sertifikat dasar konfigurasi perangkat MikroTik dan RouterOS.',
+          tags: ['MikroTik', 'RouterOS'],
+          images: ['assets/certs/cert-mikrotik-dasar.jpg']
+        },
+        {
+          id: 'cert-jaringan-dasar',
+          featured: false,
+          title: 'Jaringan Komputer Dasar',
+          org: 'ID-Networkers',
+          date: 'Sep 2025 – Sep 2028',
+          credId: 'IDN-1758123088-180-33357',
+          desc: 'Sertifikat fundamental jaringan komputer (IP addressing, subnetting, layer OSI).',
+          tags: ['Jaringan Komputer', 'Networking Dasar'],
+          images: ['assets/certs/cert-jaringan-komputer-dasar.jpg']
+        },
+        {
+          id: 'cert-cisco',
+          featured: false,
+          title: 'Cisco Dasar',
+          org: 'ID-Networkers',
+          date: 'Sep 2025 – Sep 2028',
+          credId: 'ID-Networkers Course',
+          desc: 'Sertifikat pengenalan perangkat switching dan routing Cisco.',
+          tags: ['Cisco', 'Networking'],
+          images: ['assets/certs/cert-cisco-dasar.jpeg']
+        },
+        {
+          id: 'cert-cybersecurity',
+          featured: false,
+          title: 'Cyber Security Dasar',
+          org: 'ID-Networkers',
+          date: 'Sep 2025 – Sep 2028',
+          credId: 'IDN-1758113581-13888-33357',
+          desc: 'Sertifikat fundamental keamanan siber dan proteksi jaringan.',
+          tags: ['Cyber Security'],
+          images: ['assets/certs/cert-cyber-security-dasar.jpeg']
+        },
+        {
+          id: 'cert-oop',
+          featured: false,
+          title: 'Object-Oriented Programming (OOP)',
+          org: 'ID-Networkers',
+          date: 'Sep 2025 – Sep 2028',
+          credId: 'ID-Networkers Course',
+          desc: 'Sertifikat konsep pemrograman berorientasi objek (encapsulation, inheritance, polymorphism).',
+          tags: ['OOP', 'Programming'],
+          images: ['assets/certs/cert-course-oop.jpeg']
+        },
+        {
+          id: 'cert-dart',
+          featured: false,
+          title: 'Pemrograman Dart Dasar',
+          org: 'ID-Networkers',
+          date: 'Sep 2025 – Sep 2028',
+          credId: 'ID-Networkers Course',
+          desc: 'Sertifikat dasar sintaks dan struktur logika pemrograman Dart.',
+          tags: ['Dart', 'Programming Dasar'],
+          images: ['assets/certs/cert-pemrograman-dart-dasar.jpg']
+        }
+      ];
+
+      
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const tags=a=>'<div class="tags">'+a.map(t=>`<span>${t}</span>`).join('')+'</div>';
+$('#P').innerHTML=PROJECTS.map((p,i)=>`<button class="proj" data-id="${p.id}" style="top:${24+i*16}px"><small>${p.company}, ${p.period}</small><h3>${p.title}</h3><p>${p.summary}</p>${tags(p.tags)}</button>`).join('');
+$('#C').innerHTML=CERTS.map(c=>`<button class="flip" data-id="${c.id}"><span><b>${c.title}</b><em>${c.org}<br>${c.date}<br>${c.credId}<br><u>Ketuk untuk bukti</u></em></span></button>`).join('');
+const d=$('dialog');
+$$('[data-id]').forEach(el=>el.onclick=()=>{
+ if(el.matches('.flip')&&matchMedia('(hover:none)').matches&&!el.classList.contains('on'))return el.classList.add('on');
+ const x=[...PROJECTS,...CERTS].find(a=>a.id===el.dataset.id);
+ d.innerHTML=`<form method="dialog"><button class="btn">Tutup</button></form><h3>${x.title}</h3>${(x.images||[]).map(s=>`<img src="${s}" alt="${x.title}" onerror="this.remove()">`).join('')}<p>${x.summary||x.desc}</p>${x.problem?`<p><b>Masalah:</b> ${x.problem}</p><p><b>Solusi:</b> ${x.solution}</p><p><b>Peran:</b> ${x.role}</p>`:''}${x.privateNote?`<p><small>${x.privateNote}</small></p>`:''}${tags(x.tags)}`;
+ d.showModal()});
+d.onclick=e=>{if(e.target===d)d.close()};
+$('#copy').onclick=e=>navigator.clipboard.writeText('andikasaid88@gmail.com').then(()=>e.target.textContent='Tersalin',()=>e.target.textContent='Gagal, salin manual');
+$('.run p').textContent='Next.js ✦ .NET MVC ✦ Laravel ✦ MikroTik ✦ Python ✦ SQL Server ✦ '.repeat(6);
+$('#line').insertAdjacentHTML('beforeend',[
+['Feb–Jul 2026','Full Stack Developer Intern','PT Suryaraya Rubberindo Industries. Inventory DSS end-to-end.'],
+['Mei–Okt 2025','Backend Developer','PT GS Battery. GS Medical Care: MCU, OCR, impor Excel.'],
+['Nov 2024–Nov 2025','Kepala Departemen PHD','HIMMA Politeknik Astra.'],
+['Nov 2023–Nov 2024','Staff Departemen PHD','HIMMA Politeknik Astra.'],
+['2023–2026','D3 Manajemen Informatika','Politeknik Astra.'],
+['2020–2023','Elektronika Industri','SMK Mitra Industri MM2100.']].map(j=>`<div class="job"><small>${j[0]}</small><h3>${j[1]}</h3><p>${j[2]}</p></div>`).join(''));
+function scroll(){const r=$('#line').getBoundingClientRect(),m=innerHeight*.65;$('#fill').style.transform=`scaleY(${Math.max(0,Math.min(1,(m-r.top)/r.height))})`;$$('.job').forEach(j=>j.classList.toggle('on',j.getBoundingClientRect().top<m))}
+addEventListener('scroll',scroll,{passive:true});scroll();
+/* huruf nama menghindari kursor */
+const h=$('h1');h.innerHTML='ANDIKA|SAID'.split('').map(c=>c==='|'?'<br>':`<i aria-hidden="true">${c}</i>`).join('');
+addEventListener('pointermove',e=>{if(calm)return;$$('h1 i').forEach(l=>{const r=l.getBoundingClientRect(),x=r.x+r.width/2-e.clientX,y=r.y+r.height/2-e.clientY,f=Math.max(0,1-Math.hypot(x,y)/180);l.style.translate=`${x*f*.4}px ${y*f*.4}px`;l.style.rotate=`${x*f*.15}deg`;l.style.color=f>.3?'var(--v)':''})});
+/* jaringan interaktif */
+const cv=$('canvas'),g=cv.getContext('2d');let W,H,N=[],K=[],M={x:-999,y:-999};
+function size(){W=cv.width=cv.clientWidth;H=cv.height=cv.clientHeight;N=Array.from({length:W<600?28:65},()=>({x:Math.random()*W,y:Math.random()*H,a:Math.random()-.5,b:Math.random()-.5}))}
+size();let lw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==lw){lw=innerWidth;K=[];size()}});
+const near=n=>N.filter(o=>o!==n&&Math.hypot(o.x-n.x,o.y-n.y)<170);
+cv.onpointermove=e=>M={x:e.offsetX,y:e.offsetY};
+cv.onpointerdown=e=>{const s=[...N].sort((a,b)=>Math.hypot(a.x-e.offsetX,a.y-e.offsetY)-Math.hypot(b.x-e.offsetX,b.y-e.offsetY))[0];near(s).forEach(to=>K.push({from:s,to,t:0,hop:4}))};
+function line(a,b){g.beginPath();g.moveTo(a.x,a.y);g.lineTo(b.x,b.y);g.stroke()}
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+function net(){g.clearRect(0,0,W,H);g.lineWidth=1;
+ N.forEach((n,i)=>{if(!calm){n.x+=n.a;n.y+=n.b}if(n.x<0||n.x>W)n.a*=-1;if(n.y<0||n.y>H)n.b*=-1;
+  g.strokeStyle='#6b4eff44';N.slice(i+1).forEach(o=>{if(Math.hypot(o.x-n.x,o.y-n.y)<130)line(n,o)});
+  if(Math.hypot(M.x-n.x,M.y-n.y)<170){g.strokeStyle='#ff6a3d';line(n,M)}dot(n.x,n.y,4,'#1d1445')});
+ K=K.flatMap(k=>{k.t+=.04;dot(k.from.x+(k.to.x-k.from.x)*k.t,k.from.y+(k.to.y-k.from.y)*k.t,6,'#ff6a3d');
+  if(k.t<1)return k;const nx=near(k.to);return k.hop&&nx.length&&K.length<60?{from:k.to,to:nx[Math.random()*nx.length|0],t:0,hop:k.hop-1}:[]})}
+/* chip stack dengan gravitasi */
+const pit=$('#pit');let drag;
+const C='TypeScript,Next.js,React,Tailwind,JavaScript,C#,.NET MVC,Node.js,Laravel,Python,SQL Server,MySQL,SQLite,Firebase,Android,Java,React Native,MikroTik,VLAN,Cisco,Git,Streamlit,Power BI,Figma'.split(',').map((t,i)=>{const e=document.createElement('div');e.className='chip';e.textContent=t;e.style.background=['#fbfaff','#ffd43b','#ff6a3d'][i%3];pit.append(e);
+ const c={e,x:Math.random()*220,y:Math.random()*150,a:Math.random()*4-2,b:0};
+ e.onpointerdown=ev=>{e.setPointerCapture(ev.pointerId);drag=c;c.px=ev.clientX;c.py=ev.clientY};
+ e.onpointermove=ev=>{if(drag!==c)return;c.a=ev.clientX-c.px;c.b=ev.clientY-c.py;c.x+=c.a;c.y+=c.b;c.px=ev.clientX;c.py=ev.clientY};
+ e.onpointerup=e.onpointercancel=()=>drag=null;return c});
+function phys(){const w=pit.clientWidth,h=pit.clientHeight;
+ C.forEach((c,i)=>{const cw=c.e.offsetWidth,ch=c.e.offsetHeight;if(c!==drag){c.b+=.4;c.x+=c.a;c.y+=c.b;c.a*=.98}
+  C.slice(i+1).forEach(o=>{const dx=o.x+o.e.offsetWidth/2-c.x-cw/2,dy=o.y-c.y,ox=(cw+o.e.offsetWidth)/2-Math.abs(dx),oy=ch-Math.abs(dy);
+   if(ox>0&&oy>0){if(ox<oy){const s=Math.sign(dx)||1;c.x-=s*ox/2;o.x+=s*ox/2;c.a*=.8;o.a*=.8}else{const s=Math.sign(dy)||1;c.y-=s*oy/2;o.y+=s*oy/2;c.b*=.5;o.b*=.5}}});
+  if(c.x<0||c.x>w-cw){c.x=Math.max(0,Math.min(w-cw,c.x));c.a*=-.6}
+  if(c.y>h-ch){c.y=h-ch;c.b*=-.35}if(c.y<0){c.y=0;c.b=0}
+  c.e.style.transform=`translate(${c.x}px,${c.y}px)`})}
+(function loop(){net();phys();requestAnimationFrame(loop)})();
+</script></body></html>
