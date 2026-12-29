@@ -8,7 +8,7 @@ import { ContactFooter } from "@/components/contact/ContactFooter";
 
 export default function HomePage() {
   return (
-    <div className="relative flex min-h-screen flex-col bg-[var(--bg)] text-[var(--ink)]">
+    <div className="relative flex min-h-screen flex-col bg-[#f2f0e9] text-[#0a0a0a]">
       <BlueprintHud />
       <main className="flex-1">
         <NetworkHero />

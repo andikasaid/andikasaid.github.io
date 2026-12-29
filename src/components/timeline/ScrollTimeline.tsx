@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown } from "lucide-react";
+import { Plus, Minus } from "lucide-react";
 import { EXPERIENCE, type ExperienceItem } from "@/data/portfolio";
 import { playSwitch, playTick } from "@/lib/sfx";
 
@@ -14,32 +14,32 @@ if (typeof window !== "undefined") {
 }
 
 const TYPE_LABELS: Record<ExperienceItem["type"], string> = {
-  work: "INDUSTRI",
-  leadership: "ORGANISASI",
-  education: "PENDIDIKAN",
+  work: "Industri",
+  leadership: "Organisasi",
+  education: "Pendidikan",
 };
 
 const EXP_HIGHLIGHTS: Record<string, string[]> = {
   "exp-sri": [
-    "Merancang dan membangun Decision Support System (DSS) optimasi stok end-to-end dengan Python, Pandas, dan Streamlit.",
-    "Menjaga stabilitas perencanaan ketersediaan material terhadap jadwal ritme produksi.",
+    "Membangun Decision Support System (DSS) optimasi stok end-to-end berbasis Python, Pandas, dan Streamlit.",
+    "Membantu percepatan analisis ketersediaan material agar selaras dengan jadwal produksi.",
   ],
   "exp-gsb": [
-    "Mengembangkan backend ASP.NET MVC (C#) dan skema SQL Server untuk aplikasi GS Medical Care.",
-    "Mengintegrasikan ekstraksi dokumen hasil MCU berbasis OCR serta validasi bulk-import Excel.",
+    "Mengembangkan backend ASP.NET MVC (C#) dan skema database SQL Server pada aplikasi GS Medical Care.",
+    "Mengimplementasikan pemrosesan dokumen hasil MCU berbasis OCR serta validasi bulk import Excel.",
   ],
   "exp-himma-head": [
-    "Memimpin program kerja Departemen PHD di Himpunan Mahasiswa Manajemen Informatika Politeknik Astra.",
-    "Mengelola koordinasi tim, publikasi informasi, serta otomasi komunikasi kegiatan organisasi.",
+    "Memimpin pelaksanaan program kerja Departemen PHD di HIMMA Politeknik Astra.",
+    "Mengelola alur komunikasi organisasi dan otomasi penyebaran informasi kegiatan.",
   ],
   "exp-himma-staff": [
-    "Menjalankan operasional media, dokumentasi, dan penyebaran informasi akademik mahasiswa.",
+    "Menangani publikasi informasi, dokumentasi kegiatan, dan komunikasi mahasiswa prodi.",
   ],
   "exp-astratech": [
-    "Fokus studi pada rekayasa perangkat lunak full-stack, basis data relasional, sistem pendukung keputusan, dan jaringan komputer.",
+    "Program studi D3 Manajemen Informatika dengan fokus rekayasa sistem web, backend enterprise, DSS, dan jaringan komputer.",
   ],
   "exp-smk": [
-    "Fondasi sistem kontrol industri, instrumentasi perangkat keras, dan logika pemrograman teknik.",
+    "Fondasi elektronika industri, sistem kontrol terprogram, dan pemecahan masalah perangkat keras.",
   ],
 };
 
@@ -57,14 +57,12 @@ export function ScrollTimeline() {
         "(prefers-reduced-motion: reduce)"
       ).matches;
 
-      const cards = gsap.utils.toArray<HTMLElement>("[data-timeline-card]");
-      const dots = gsap.utils.toArray<HTMLElement>("[data-timeline-dot]");
+      const rows = gsap.utils.toArray<HTMLElement>("[data-exp-row]");
 
       if (reducedMotion) {
         if (progressRef.current) {
           gsap.set(progressRef.current, { scaleY: 1 });
         }
-        gsap.set(cards, { opacity: 1, x: 0 });
         return;
       }
 
@@ -77,30 +75,27 @@ export function ScrollTimeline() {
             ease: "none",
             scrollTrigger: {
               trigger: trackRef.current,
-              start: "top 72%",
-              end: "bottom 72%",
-              scrub: 0.25,
+              start: "top 75%",
+              end: "bottom 75%",
+              scrub: 0.3,
             },
           }
         );
       }
 
-      cards.forEach((card, index) => {
-        const dot = dots[index];
+      rows.forEach((row) => {
         gsap.fromTo(
-          card,
-          { opacity: 0.2, x: 18 },
+          row,
+          { y: 28, opacity: 0 },
           {
+            y: 0,
             opacity: 1,
-            x: 0,
-            duration: 0.5,
-            ease: "power2.out",
+            duration: 0.75,
+            ease: "power3.out",
             scrollTrigger: {
-              trigger: card,
-              start: "top 82%",
-              toggleActions: "play none none reverse",
-              onEnter: () => dot?.setAttribute("data-active", "true"),
-              onLeaveBack: () => dot?.removeAttribute("data-active"),
+              trigger: row,
+              start: "top 86%",
+              once: true,
             },
           }
         );
@@ -113,120 +108,114 @@ export function ScrollTimeline() {
     <section
       id="jejak"
       ref={sectionRef}
-      data-bp-tag="PENGALAMAN"
-      className="relative mx-auto w-full max-w-6xl px-5 py-24 sm:px-8"
+      className="relative border-t border-[#0a0a0a]/10 bg-[#f2f0e9] px-6 py-28 md:px-10 md:py-40"
     >
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-80px" }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="border-b border-[#23282D] pb-6"
-      >
-        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
-          RIWAYAT INDUSTRI &amp; PENDIDIKAN
-        </p>
-        <h2 className="mt-2 font-display text-4xl font-extrabold leading-[0.9] tracking-tight text-[#ECEEEB] sm:text-5xl">
-          Pengalaman
-        </h2>
-      </motion.div>
+      <div className="mx-auto max-w-[1440px]">
+        <div className="mb-16 flex flex-col justify-between gap-4 md:mb-24 md:flex-row md:items-end">
+          <div>
+            <p className="micro-label mb-4">05 — Pengalaman</p>
+            <h2
+              style={{ fontSize: "clamp(38px, 5.8vw, 92px)" }}
+              className="font-display font-medium leading-[0.98] tracking-tight text-[#0a0a0a]"
+            >
+              Pengalaman <span className="font-normal italic">&amp; jejak.</span>
+            </h2>
+          </div>
+          <p className="micro-label hidden md:block">MMXX — MMXXVI</p>
+        </div>
 
-      <div ref={trackRef} className="relative mt-8 pl-6 sm:pl-10">
-        {/* Hairline Base Rail */}
-        <div
-          aria-hidden="true"
-          className="absolute top-2 bottom-2 left-0 w-px bg-[#23282D]"
-        />
-        {/* Scrubbed Emerald Progress Hairline */}
-        <div
-          ref={progressRef}
-          aria-hidden="true"
-          className="absolute top-2 bottom-2 left-0 w-px origin-top scale-y-0 bg-[var(--accent)] will-change-transform"
-        />
+        <div ref={trackRef} className="relative pl-6 md:pl-12">
+          {/* Hairline Track */}
+          <div
+            aria-hidden="true"
+            className="absolute top-0 bottom-0 left-0 w-px bg-[#0a0a0a]/15"
+          />
+          {/* Scrubbed Cobalt Progress Line */}
+          <div
+            ref={progressRef}
+            aria-hidden="true"
+            className="absolute top-0 bottom-0 left-0 w-px origin-top scale-y-0 bg-[#2438e8] will-change-transform"
+          />
 
-        <div className="divide-y divide-[#23282D] border-b border-[#23282D]">
-          {EXPERIENCE.map((item) => {
-            const isOpen = expandedId === item.id;
-            const highlights = EXP_HIGHLIGHTS[item.id] ?? [];
+          <div className="divide-y divide-[#0a0a0a]/15 border-t border-b border-[#0a0a0a]/15">
+            {EXPERIENCE.map((item, idx) => {
+              const isOpen = expandedId === item.id;
+              const points = EXP_HIGHLIGHTS[item.id] ?? [];
 
-            return (
-              <div
-                key={item.id}
-                data-timeline-card=""
-                data-bp-container=""
-                className="relative will-change-transform"
-              >
-                <span
-                  data-timeline-dot=""
-                  aria-hidden="true"
-                  className="absolute top-8 -left-[27.5px] sm:-left-[43.5px] h-2 w-2 border border-[#23282D] bg-[#0B0D0E] transition-colors data-[active=true]:border-[var(--accent)] data-[active=true]:bg-[var(--accent)]"
-                />
-
-                <button
-                  type="button"
-                  aria-expanded={isOpen}
-                  onPointerEnter={() => playTick()}
-                  onClick={() => {
-                    playSwitch();
-                    setExpandedId((prev) =>
-                      prev === item.id ? null : item.id
-                    );
-                  }}
-                  className="group grid w-full grid-cols-1 gap-2 py-7 text-left transition-colors hover:bg-[#131619]/70 sm:grid-cols-12 sm:gap-6 sm:px-4 cursor-pointer"
+              return (
+                <div
+                  key={item.id}
+                  data-exp-row=""
+                  data-bp-container=""
+                  className="will-change-transform"
                 >
-                  <div className="sm:col-span-4">
-                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
-                      {item.period}
-                    </p>
-                    <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
-                      {TYPE_LABELS[item.type]}
-                    </p>
-                  </div>
+                  <button
+                    type="button"
+                    data-hover=""
+                    aria-expanded={isOpen}
+                    onPointerEnter={() => playTick()}
+                    onClick={() => {
+                      playSwitch();
+                      setExpandedId((prev) =>
+                        prev === item.id ? null : item.id
+                      );
+                    }}
+                    className="group grid w-full grid-cols-1 gap-3 py-8 text-left transition-colors hover:bg-[#fbfaf6] md:grid-cols-12 md:gap-8 md:px-6"
+                  >
+                    <div className="flex items-baseline justify-between md:col-span-4 md:flex-col md:justify-start md:gap-1.5">
+                      <span className="micro-label">
+                        0{idx + 1} · {TYPE_LABELS[item.type]}
+                      </span>
+                      <span className="font-mono text-xs text-[#0a0a0a]/55">
+                        {item.period}
+                      </span>
+                    </div>
 
-                  <div className="sm:col-span-7">
-                    <h3 className="font-display text-xl font-bold tracking-tight text-[#ECEEEB] transition-colors group-hover:text-[var(--accent)] sm:text-2xl">
-                      {item.role}
-                    </h3>
-                    <p className="mt-1 text-sm leading-relaxed text-[#8B949E]">
-                      {item.detail}
-                    </p>
+                    <div className="md:col-span-7">
+                      <h3 className="font-display text-2xl font-medium tracking-tight text-[#0a0a0a] transition-colors group-hover:text-[#2438e8] md:text-3xl">
+                        {item.role}
+                      </h3>
+                      <p className="mt-1 text-sm text-[#0a0a0a]/65">
+                        {item.detail}
+                      </p>
 
-                    <AnimatePresence initial={false}>
-                      {isOpen && highlights.length > 0 ? (
-                        <motion.ul
-                          initial={{ opacity: 0, height: 0 }}
-                          animate={{ opacity: 1, height: "auto" }}
-                          exit={{ opacity: 0, height: 0 }}
-                          transition={{ duration: 0.22, ease: "easeOut" }}
-                          className="overflow-hidden"
-                        >
-                          <div className="mt-4 space-y-2 border-t border-[#23282D] pt-3">
-                            {highlights.map((point) => (
-                              <li
-                                key={point}
-                                className="flex items-start gap-2.5 text-xs sm:text-sm leading-relaxed text-[#ECEEEB]/85"
-                              >
-                                <span className="mt-2 h-1 w-1 shrink-0 bg-[var(--accent)]" />
-                                <span>{point}</span>
-                              </li>
-                            ))}
-                          </div>
-                        </motion.ul>
-                      ) : null}
-                    </AnimatePresence>
-                  </div>
+                      <AnimatePresence initial={false}>
+                        {isOpen && points.length > 0 ? (
+                          <motion.ul
+                            initial={{ opacity: 0, height: 0 }}
+                            animate={{ opacity: 1, height: "auto" }}
+                            exit={{ opacity: 0, height: 0 }}
+                            transition={{ duration: 0.24, ease: "easeOut" }}
+                            className="overflow-hidden"
+                          >
+                            <div className="mt-4 space-y-2 border-t border-[#0a0a0a]/10 pt-3">
+                              {points.map((pt) => (
+                                <li
+                                  key={pt}
+                                  className="flex items-start gap-2.5 text-sm leading-relaxed text-[#0a0a0a]/80"
+                                >
+                                  <span className="mt-2 h-1 w-1 shrink-0 bg-[#2438e8]" />
+                                  <span>{pt}</span>
+                                </li>
+                              ))}
+                            </div>
+                          </motion.ul>
+                        ) : null}
+                      </AnimatePresence>
+                    </div>
 
-                  <div className="hidden sm:col-span-1 sm:flex sm:justify-end sm:pt-1">
-                    <ChevronDown
-                      className={`h-4 w-4 text-[#8B949E] transition-transform duration-200 group-hover:text-[var(--accent)] ${
-                        isOpen ? "rotate-180 text-[var(--accent)]" : ""
-                      }`}
-                    />
-                  </div>
-                </button>
-              </div>
-            );
-          })}
+                    <div className="hidden md:col-span-1 md:flex md:justify-end md:pt-1">
+                      {isOpen ? (
+                        <Minus className="h-4 w-4 text-[#2438e8]" />
+                      ) : (
+                        <Plus className="h-4 w-4 text-[#0a0a0a]/45 group-hover:text-[#2438e8]" />
+                      )}
+                    </div>
+                  </button>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>
