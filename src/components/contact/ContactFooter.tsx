@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Check, Copy, Mail } from "lucide-react";
+import { ArrowUpRight, Check, Copy } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { playSwitch, playTick } from "@/lib/sfx";
 
@@ -13,98 +13,101 @@ export function ContactFooter() {
     try {
       await navigator.clipboard.writeText(PROFILE.email);
       setCopied("ok");
-      window.setTimeout(() => setCopied("idle"), 2400);
+      window.setTimeout(() => setCopied("idle"), 2200);
     } catch {
       setCopied("err");
-      window.setTimeout(() => setCopied("idle"), 2400);
+      window.setTimeout(() => setCopied("idle"), 2200);
     }
   };
 
   return (
     <footer
       id="kontak"
-      data-bp-tag="SEC.05 // CONTACT_TERMINAL"
-      className="relative border-t border-[var(--border)] bg-[#0E1113]"
+      data-bp-tag="KONTAK"
+      className="relative border-t border-[#23282D] bg-[#0B0D0E]"
     >
-      <div className="mx-auto w-full max-w-6xl px-5 pt-24 pb-32 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl px-5 pt-24 pb-28 sm:px-8">
         <div
           data-bp-container=""
-          className="rounded-3xl border border-[var(--border)] bg-[var(--surface)] p-8 sm:p-12 md:p-16"
+          className="grid grid-cols-1 gap-12 border-b border-[#23282D] pb-16 lg:grid-cols-12 lg:gap-8"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-3.5 py-1 font-mono text-xs font-semibold text-[var(--accent)]">
-            <span className="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />
-            <span>OPEN FOR FULL-TIME &amp; PROJECT COLLABORATION</span>
-          </div>
+          {/* Left Column */}
+          <div className="lg:col-span-6">
+            <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+              DISKUSI &amp; KOLABORASI
+            </p>
+            <h2 className="mt-2 font-display text-4xl font-extrabold leading-[0.9] tracking-tight text-[#ECEEEB] sm:text-5xl">
+              Kontak
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-[#8B949E]">
+              Terbuka untuk posisi Full Stack / Backend Developer maupun
+              kolaborasi pengembangan sistem web dan infrastruktur jaringan.
+            </p>
 
-          <h2 className="mt-6 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-[var(--ink)] sm:text-5xl md:text-6xl">
-            Ada Proyek Sistem atau Peluang Tim Engineering?
-          </h2>
-
-          <p className="mt-4 max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--muted)]">
-            Siap berkontribusi membangun aplikasi web full-stack, backend
-            enterprise, Decision Support System, maupun infrastruktur jaringan
-            MikroTik.
-          </p>
-
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a
-              href={`mailto:${PROFILE.email}`}
-              onPointerEnter={() => playTick()}
-              onClick={() => playSwitch()}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[var(--accent)] px-6 py-3.5 text-sm font-semibold text-[#06110D] transition-transform duration-150 hover:-translate-y-0.5"
-            >
-              <Mail className="h-4 w-4" />
-              <span>{PROFILE.email}</span>
-            </a>
-
-            <button
-              type="button"
-              onPointerEnter={() => playTick()}
-              onClick={handleCopyEmail}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg)] px-5 py-3.5 font-mono text-xs sm:text-sm font-semibold text-[var(--ink)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
-            >
-              {copied === "ok" ? (
-                <>
-                  <Check className="h-4 w-4 text-[var(--accent)]" />
-                  <span className="text-[var(--accent)]">Tersalin!</span>
-                </>
-              ) : copied === "err" ? (
-                <span>Salin manual: {PROFILE.email}</span>
-              ) : (
-                <>
-                  <Copy className="h-4 w-4" />
-                  <span>Salin Email</span>
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-3 border-t border-[var(--border)] pt-8 sm:grid-cols-3">
-            {PROFILE.socials.map((social) => (
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
               <a
-                key={social.label}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                href={`mailto:${PROFILE.email}`}
                 onPointerEnter={() => playTick()}
-                className="group flex items-center justify-between rounded-xl border border-[var(--border)] bg-[var(--bg)]/70 px-4 py-3.5 transition-colors hover:border-[var(--accent)]"
+                onClick={() => playSwitch()}
+                className="inline-flex items-center gap-2 rounded-md bg-[var(--accent)] px-5 py-3 font-mono text-xs font-semibold text-[#0B0D0E] transition-opacity hover:opacity-90"
               >
-                <div>
-                  <p className="font-display text-sm font-bold text-[var(--ink)] group-hover:text-[var(--accent)]">
-                    {social.label}
-                  </p>
-                  <p className="font-mono text-xs text-[var(--muted)]">
-                    {social.handle}
-                  </p>
-                </div>
-                <ArrowUpRight className="h-4 w-4 text-[var(--muted)] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]" />
+                <span>{PROFILE.email}</span>
+                <ArrowUpRight className="h-4 w-4" />
               </a>
-            ))}
+
+              <button
+                type="button"
+                onPointerEnter={() => playTick()}
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-2 rounded-md border border-[#23282D] bg-[#131619] px-4 py-3 font-mono text-xs font-semibold text-[#ECEEEB] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] cursor-pointer"
+              >
+                {copied === "ok" ? (
+                  <>
+                    <Check className="h-3.5 w-3.5 text-[var(--accent)]" />
+                    <span className="text-[var(--accent)]">Tersalin</span>
+                  </>
+                ) : copied === "err" ? (
+                  <span>Gagal salin</span>
+                ) : (
+                  <>
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>Salin</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* Right Column: Hairline Social Directory */}
+          <div className="lg:col-span-6 lg:border-l lg:border-[#23282D] lg:pl-8">
+            <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+              KANAL EKSTERNAL
+            </p>
+            <div className="divide-y divide-[#23282D] border-t border-b border-[#23282D]">
+              {PROFILE.socials.map((social) => (
+                <a
+                  key={social.label}
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onPointerEnter={() => playTick()}
+                  className="group flex items-center justify-between py-4 transition-colors hover:text-[var(--accent)]"
+                >
+                  <span className="font-display text-base font-bold text-[#ECEEEB] group-hover:text-[var(--accent)]">
+                    {social.label}
+                  </span>
+                  <span className="inline-flex items-center gap-2 font-mono text-xs text-[#8B949E] group-hover:text-[var(--accent)]">
+                    <span>{social.handle}</span>
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-2 font-mono text-xs text-[var(--muted)] sm:flex-row">
-          <p>© 2026 {PROFILE.name}. All rights reserved.</p>
+        <div className="mt-6 flex flex-col justify-between gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#8B949E] sm:flex-row">
+          <p>© 2026 {PROFILE.name}</p>
           <p>{PROFILE.education}</p>
         </div>
       </div>

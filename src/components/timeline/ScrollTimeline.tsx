@@ -4,20 +4,16 @@ import { useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { Briefcase, GraduationCap, Users } from "lucide-react";
 import { EXPERIENCE, type ExperienceItem } from "@/data/portfolio";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
 }
 
-const TYPE_META: Record<
-  ExperienceItem["type"],
-  { label: string; Icon: typeof Briefcase }
-> = {
-  work: { label: "INDUSTRY", Icon: Briefcase },
-  leadership: { label: "ORGANIZATION", Icon: Users },
-  education: { label: "ACADEMIC", Icon: GraduationCap },
+const TYPE_LABELS: Record<ExperienceItem["type"], string> = {
+  work: "INDUSTRI",
+  leadership: "ORGANISASI",
+  education: "PENDIDIKAN",
 };
 
 export function ScrollTimeline() {
@@ -38,7 +34,7 @@ export function ScrollTimeline() {
         if (progressRef.current) {
           gsap.set(progressRef.current, { scaleY: 1 });
         }
-        gsap.set(cards, { opacity: 1, x: 0 });
+        gsap.set(cards, { opacity: 1, y: 0 });
         return;
       }
 
@@ -51,9 +47,9 @@ export function ScrollTimeline() {
             ease: "none",
             scrollTrigger: {
               trigger: trackRef.current,
-              start: "top 70%",
-              end: "bottom 70%",
-              scrub: 0.25,
+              start: "top 72%",
+              end: "bottom 72%",
+              scrub: 0.2,
             },
           }
         );
@@ -63,15 +59,15 @@ export function ScrollTimeline() {
         const dot = dots[index];
         gsap.fromTo(
           card,
-          { opacity: 0.2, x: 22 },
+          { opacity: 0.25, y: 12 },
           {
             opacity: 1,
-            x: 0,
-            duration: 0.55,
+            y: 0,
+            duration: 0.45,
             ease: "power2.out",
             scrollTrigger: {
               trigger: card,
-              start: "top 78%",
+              start: "top 80%",
               toggleActions: "play none none reverse",
               onEnter: () => dot?.setAttribute("data-active", "true"),
               onLeaveBack: () => dot?.removeAttribute("data-active"),
@@ -87,73 +83,64 @@ export function ScrollTimeline() {
     <section
       id="jejak"
       ref={sectionRef}
-      data-bp-tag="SEC.03 // SCROLL_TIMELINE"
+      data-bp-tag="PENGALAMAN"
       className="relative mx-auto w-full max-w-6xl px-5 py-24 sm:px-8"
     >
-      <div className="mb-14 max-w-2xl">
-        <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-          03 // EXPERIENCE &amp; EDUCATION
+      <div className="border-b border-[#23282D] pb-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+          RIWAYAT INDUSTRI &amp; PENDIDIKAN
         </p>
-        <h2 className="mt-2 font-display text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
-          Jejak Industri &amp; Akademik
+        <h2 className="mt-2 font-display text-4xl font-extrabold leading-[0.9] tracking-tight text-[#ECEEEB] sm:text-5xl">
+          Pengalaman
         </h2>
-        <p className="mt-3 text-sm sm:text-base text-[var(--muted)]">
-          Rekam jejak pengembangan perangkat lunak enterprise, kepemimpinan
-          organisasi kampus, dan fondasi teknik.
-        </p>
       </div>
 
-      <div ref={trackRef} className="relative ml-2 sm:ml-4 pl-8 sm:pl-12">
-        {/* Background Rail */}
+      <div ref={trackRef} className="relative mt-8 pl-6 sm:pl-10">
+        {/* Hairline Rail */}
         <div
           aria-hidden="true"
-          className="absolute top-2 bottom-2 left-0 w-[2px] bg-[var(--border)]"
+          className="absolute top-2 bottom-2 left-0 w-px bg-[#23282D]"
         />
-        {/* Animated Emerald Signal Progress Line */}
+        {/* Surgical Emerald Progress Hairline */}
         <div
           ref={progressRef}
           aria-hidden="true"
-          className="absolute top-2 bottom-2 left-0 w-[2px] origin-top scale-y-0 bg-[var(--accent)] will-change-transform shadow-[0_0_12px_var(--accent)]"
+          className="absolute top-2 bottom-2 left-0 w-px origin-top scale-y-0 bg-[var(--accent)] will-change-transform"
         />
 
-        <div className="space-y-8">
-          {EXPERIENCE.map((item, idx) => {
-            const { label, Icon } = TYPE_META[item.type];
-            return (
-              <div
-                key={item.id}
-                data-timeline-card=""
-                data-bp-container=""
-                className="relative rounded-2xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-7 will-change-transform"
-              >
-                {/* Node Dot */}
-                <span
-                  data-timeline-dot=""
-                  aria-hidden="true"
-                  className="absolute top-7 -left-[39px] sm:-left-[55px] flex h-4 w-4 items-center justify-center rounded-full border-2 border-[var(--border)] bg-[var(--bg)] transition-colors data-[active=true]:border-[var(--accent)] data-[active=true]:bg-[var(--accent)]"
-                />
+        <div className="divide-y divide-[#23282D] border-b border-[#23282D]">
+          {EXPERIENCE.map((item) => (
+            <div
+              key={item.id}
+              data-timeline-card=""
+              data-bp-container=""
+              className="relative grid grid-cols-1 gap-2 py-7 sm:grid-cols-12 sm:gap-6 will-change-transform"
+            >
+              <span
+                data-timeline-dot=""
+                aria-hidden="true"
+                className="absolute top-8 -left-[27.5px] sm:-left-[43.5px] h-2 w-2 border border-[#23282D] bg-[#0B0D0E] transition-colors data-[active=true]:border-[var(--accent)] data-[active=true]:bg-[var(--accent)]"
+              />
 
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-semibold text-[var(--accent)]">
-                    {item.period}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg)] px-2.5 py-0.5 font-mono text-[11px] text-[var(--muted)]">
-                    <Icon className="h-3 w-3 text-[var(--accent)]" />
-                    <span>
-                      0{idx + 1} · {label}
-                    </span>
-                  </span>
-                </div>
+              <div className="sm:col-span-4">
+                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+                  {item.period}
+                </p>
+                <p className="mt-1 font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--accent)]">
+                  {TYPE_LABELS[item.type]}
+                </p>
+              </div>
 
-                <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-[var(--ink)] sm:text-3xl">
+              <div className="sm:col-span-8">
+                <h3 className="font-display text-xl font-bold tracking-tight text-[#ECEEEB] sm:text-2xl">
                   {item.role}
                 </h3>
-                <p className="mt-1.5 text-sm sm:text-base text-[var(--muted)]">
+                <p className="mt-1 text-sm leading-relaxed text-[#8B949E]">
                   {item.detail}
                 </p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Layers, Volume2, VolumeX, Crosshair } from "lucide-react";
+import { Layers, Volume2, VolumeX } from "lucide-react";
 import {
   isSfxEnabled,
   playSwitch,
@@ -12,8 +12,8 @@ import {
 
 const NAV_ITEMS = [
   { label: "Proyek", href: "#proyek" },
-  { label: "Stack", href: "#stack" },
-  { label: "Jejak", href: "#jejak" },
+  { label: "Skill", href: "#stack" },
+  { label: "Pengalaman", href: "#jejak" },
   { label: "Sertifikat", href: "#sertif" },
   { label: "Kontak", href: "#kontak" },
 ] as const;
@@ -101,41 +101,40 @@ export function BlueprintHud() {
       {blueprint ? (
         <aside
           aria-label="Blueprint Telemetry HUD"
-          className="fixed top-3 right-3 z-50 pointer-events-none select-none rounded-md border border-dashed border-[var(--blueprint)]/60 bg-[#081017]/90 px-3 py-2 font-mono text-[11px] leading-relaxed text-[var(--blueprint)] shadow-lg backdrop-blur-md"
+          className="fixed top-3 right-3 z-50 pointer-events-none select-none rounded border border-dashed border-[var(--blueprint)]/60 bg-[#081017] px-3 py-2 font-mono text-[10px] leading-relaxed text-[var(--blueprint)]"
         >
-          <div className="flex items-center gap-1.5 border-b border-[var(--blueprint)]/25 pb-1 mb-1 font-bold tracking-wider">
-            <Crosshair className="h-3 w-3" />
-            <span>X-RAY TELEMETRY // ON</span>
+          <div className="border-b border-[var(--blueprint)]/25 pb-1 mb-1 uppercase tracking-[0.16em]">
+            X-RAY // ACTIVE
           </div>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-0.5 text-[10px]">
-            <span className="text-[var(--muted)]">POS X,Y</span>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-0.5">
+            <span className="text-[#8B949E]">XY</span>
             <span ref={cursorRef} className="text-right tabular-nums">
               0000,0000
             </span>
-            <span className="text-[var(--muted)]">VIEWPORT</span>
+            <span className="text-[#8B949E]">VP</span>
             <span ref={viewportRef} className="text-right tabular-nums">
               ----×----
             </span>
-            <span className="text-[var(--muted)]">RENDER</span>
-            <span className="text-right tabular-nums">
-              <span ref={fpsRef}>60</span> FPS
+            <span className="text-[#8B949E]">FPS</span>
+            <span ref={fpsRef} className="text-right tabular-nums">
+              60
             </span>
           </div>
         </aside>
       ) : null}
 
-      <header className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 max-w-[96vw]">
+      <header className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 max-w-[96vw]">
         <nav
           aria-label="Navigasi Utama"
-          className="flex items-center gap-1 rounded-full border border-[var(--border)] bg-[#131619]/85 p-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.65)] backdrop-blur-xl"
+          className="flex items-center gap-1 rounded-lg border border-[#23282D] bg-[#131619]/95 p-1"
         >
-          <div className="flex items-center gap-0.5 overflow-x-auto no-scrollbar">
+          <div className="flex items-center overflow-x-auto no-scrollbar">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onPointerEnter={() => playTick()}
-                className="rounded-full px-3 py-1.5 text-xs sm:text-sm font-medium text-[var(--muted)] transition-colors hover:bg-[var(--border)]/70 hover:text-[var(--ink)] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] whitespace-nowrap"
+                className="rounded px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#8B949E] transition-colors hover:bg-[#0B0D0E] hover:text-[#ECEEEB] whitespace-nowrap"
               >
                 {item.label}
               </a>
@@ -144,7 +143,7 @@ export function BlueprintHud() {
 
           <span
             aria-hidden="true"
-            className="mx-1 h-4 w-px shrink-0 bg-[var(--border)]"
+            className="mx-1 h-4 w-px shrink-0 bg-[#23282D]"
           />
 
           <div className="flex items-center gap-1 shrink-0">
@@ -152,14 +151,14 @@ export function BlueprintHud() {
               type="button"
               onClick={handleToggleBlueprint}
               aria-pressed={blueprint}
-              title="Toggle Blueprint / X-Ray Mode"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider transition-colors cursor-pointer ${
+              title="Blueprint Mode"
+              className={`inline-flex items-center gap-1.5 rounded border px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                 blueprint
-                  ? "border-[var(--blueprint)] bg-[var(--blueprint)]/15 text-[var(--blueprint)]"
-                  : "border-[var(--border)] bg-[var(--bg)]/60 text-[var(--muted)] hover:text-[var(--ink)]"
+                  ? "border-[var(--blueprint)] bg-[#081017] text-[var(--blueprint)]"
+                  : "border-[#23282D] bg-[#0B0D0E] text-[#8B949E] hover:text-[#ECEEEB]"
               }`}
             >
-              <Layers className="h-3.5 w-3.5" />
+              <Layers className="h-3 w-3" />
               <span className="hidden sm:inline">X-RAY</span>
             </button>
 
@@ -167,17 +166,17 @@ export function BlueprintHud() {
               type="button"
               onClick={handleToggleSfx}
               aria-pressed={sfxOn}
-              title="Toggle Tactile Audio SFX"
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1.5 font-mono text-[11px] font-semibold tracking-wider transition-colors cursor-pointer ${
+              title="Audio SFX"
+              className={`inline-flex items-center gap-1.5 rounded border px-2 py-1.5 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                 sfxOn
-                  ? "border-[var(--accent)] bg-[var(--accent)]/15 text-[var(--accent)]"
-                  : "border-[var(--border)] bg-[var(--bg)]/60 text-[var(--muted)] hover:text-[var(--ink)]"
+                  ? "border-[var(--accent)] bg-[#0B0D0E] text-[var(--accent)]"
+                  : "border-[#23282D] bg-[#0B0D0E] text-[#8B949E] hover:text-[#ECEEEB]"
               }`}
             >
               {sfxOn ? (
-                <Volume2 className="h-3.5 w-3.5" />
+                <Volume2 className="h-3 w-3" />
               ) : (
-                <VolumeX className="h-3.5 w-3.5" />
+                <VolumeX className="h-3 w-3" />
               )}
               <span className="hidden sm:inline">SFX</span>
             </button>

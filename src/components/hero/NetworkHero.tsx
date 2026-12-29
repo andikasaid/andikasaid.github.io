@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { ArrowDownRight, Download, Radio } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import { PROFILE } from "@/data/portfolio";
 import { playPop, playSwitch, playTick } from "@/lib/sfx";
 
@@ -20,33 +20,16 @@ interface DataPacket {
   hopsLeft: number;
 }
 
-const TITLE_LINES = [
-  {
-    word: "ANDIKA",
-    chars: [
-      { char: "A", idx: 0 },
-      { char: "N", idx: 1 },
-      { char: "D", idx: 2 },
-      { char: "I", idx: 3 },
-      { char: "K", idx: 4 },
-      { char: "A", idx: 5 },
-    ],
-  },
-  {
-    word: "SAID",
-    chars: [
-      { char: "S", idx: 6 },
-      { char: "A", idx: 7 },
-      { char: "I", idx: 8 },
-      { char: "D", idx: 9 },
-    ],
-  },
+const HERO_SPECS = [
+  { label: "FOKUS", value: "Web Systems, Backend & Networking" },
+  { label: "PENDIDIKAN", value: "D3 Manajemen Informatika · Politeknik Astra" },
+  { label: "SERTIFIKASI", value: "MikroTik Certified (MTCNA)" },
+  { label: "DOMISILI", value: "Bekasi, Indonesia" },
 ] as const;
 
 export function NetworkHero() {
   const sectionRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const dispatchPacketRef = useRef<((x: number, y: number) => void) | null>(
     null
   );
@@ -80,12 +63,12 @@ export function NetworkHero() {
       canvas.height = Math.max(1, Math.floor(height * dpr));
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = width < 640 ? 30 : 64;
+      const count = width < 640 ? 22 : 46;
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.55,
-        vy: (Math.random() - 0.5) * 0.55,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
         pulse: 0,
       }));
       packets = [];
@@ -95,7 +78,7 @@ export function NetworkHero() {
       nodes.filter(
         (candidate) =>
           candidate !== source &&
-          Math.hypot(candidate.x - source.x, candidate.y - source.y) < 175
+          Math.hypot(candidate.x - source.x, candidate.y - source.y) < 170
       );
 
     dispatchPacketRef.current = (clientX: number, clientY: number) => {
@@ -126,19 +109,19 @@ export function NetworkHero() {
                   Math.hypot(a.x - nearest.x, a.y - nearest.y) -
                   Math.hypot(b.x - nearest.x, b.y - nearest.y)
               )
-              .slice(0, 3);
+              .slice(0, 2);
 
       for (let i = 0; i < targets.length; i += 1) {
-        if (packets.length < 72) {
+        if (packets.length < 48) {
           packets.push({
             from: nearest,
             to: targets[i],
             t: 0,
-            hopsLeft: 4,
+            hopsLeft: 3,
           });
         }
       }
-      playPop(0.5);
+      playPop(0.45);
     };
 
     initNodes();
@@ -155,43 +138,11 @@ export function NetworkHero() {
       const rect = canvas.getBoundingClientRect();
       pointer.x = e.clientX - rect.left;
       pointer.y = e.clientY - rect.top;
-
-      if (reducedMotionQuery.matches) return;
-
-      for (let i = 0; i < letterRefs.current.length; i += 1) {
-        const el = letterRefs.current[i];
-        if (!el) continue;
-        const box = el.getBoundingClientRect();
-        const cx = box.left + box.width / 2;
-        const cy = box.top + box.height / 2;
-        const dx = cx - e.clientX;
-        const dy = cy - e.clientY;
-        const dist = Math.hypot(dx, dy);
-        const radius = 170;
-
-        if (dist < radius) {
-          const force = 1 - dist / radius;
-          const tx = (dx * force * 0.28).toFixed(2);
-          const ty = (dy * force * 0.28).toFixed(2);
-          const rot = (dx * force * 0.08).toFixed(2);
-          el.style.transform = `translate3d(${tx}px, ${ty}px, 0) rotate(${rot}deg)`;
-          el.style.color = "var(--accent)";
-        } else if (el.style.transform !== "") {
-          el.style.transform = "";
-          el.style.color = "";
-        }
-      }
     };
 
     const handlePointerLeave = () => {
       pointer.x = -9999;
       pointer.y = -9999;
-      for (let i = 0; i < letterRefs.current.length; i += 1) {
-        const el = letterRefs.current[i];
-        if (!el) continue;
-        el.style.transform = "";
-        el.style.color = "";
-      }
     };
 
     const render = () => {
@@ -200,12 +151,12 @@ export function NetworkHero() {
       const isBlueprint =
         document.documentElement.dataset.blueprint === "true";
       const signalColor = isBlueprint ? "#38BDF8" : "#10B981";
-      const signalSoft = isBlueprint
-        ? "rgba(56, 189, 248, 0.22)"
-        : "rgba(16, 185, 129, 0.22)";
+      const signalLine = isBlueprint
+        ? "rgba(56, 189, 248, 0.2)"
+        : "rgba(16, 185, 129, 0.18)";
       const linkBase = isBlueprint
-        ? "rgba(56, 189, 248, 0.13)"
-        : "rgba(139, 148, 158, 0.14)";
+        ? "rgba(56, 189, 248, 0.09)"
+        : "rgba(35, 40, 45, 0.7)";
       const calm = reducedMotionQuery.matches;
 
       ctx.lineWidth = 1;
@@ -218,16 +169,11 @@ export function NetworkHero() {
           if (n.x < 0 || n.x > width) n.vx *= -1;
           if (n.y < 0 || n.y > height) n.vy *= -1;
         }
-        if (n.pulse > 0.01) {
-          n.pulse *= 0.92;
-        } else {
-          n.pulse = 0;
-        }
+        n.pulse = n.pulse > 0.01 ? n.pulse * 0.92 : 0;
 
         for (let j = i + 1; j < nodes.length; j += 1) {
           const o = nodes[j];
-          const dist = Math.hypot(o.x - n.x, o.y - n.y);
-          if (dist < 135) {
+          if (Math.hypot(o.x - n.x, o.y - n.y) < 130) {
             ctx.strokeStyle = linkBase;
             ctx.beginPath();
             ctx.moveTo(n.x, n.y);
@@ -236,9 +182,8 @@ export function NetworkHero() {
           }
         }
 
-        const pDist = Math.hypot(pointer.x - n.x, pointer.y - n.y);
-        if (pDist < 165) {
-          ctx.strokeStyle = signalSoft;
+        if (Math.hypot(pointer.x - n.x, pointer.y - n.y) < 150) {
+          ctx.strokeStyle = signalLine;
           ctx.beginPath();
           ctx.moveTo(n.x, n.y);
           ctx.lineTo(pointer.x, pointer.y);
@@ -248,46 +193,32 @@ export function NetworkHero() {
 
       for (let i = 0; i < nodes.length; i += 1) {
         const n = nodes[i];
-        if (n.pulse > 0) {
-          ctx.strokeStyle = signalColor;
-          ctx.globalAlpha = n.pulse * 0.65;
-          ctx.beginPath();
-          ctx.arc(n.x, n.y, 4 + (1 - n.pulse) * 16, 0, Math.PI * 2);
-          ctx.stroke();
-          ctx.globalAlpha = 1;
-        }
-
-        ctx.fillStyle = n.pulse > 0.15 ? signalColor : "#262D35";
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, 3.2, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = n.pulse > 0.15 ? signalColor : "#23282D";
+        ctx.fillRect(n.x - 1.5, n.y - 1.5, 3, 3);
       }
 
       const nextPackets: DataPacket[] = [];
       for (let i = 0; i < packets.length; i += 1) {
         const pkt = packets[i];
-        pkt.t += 0.036;
+        pkt.t += 0.035;
 
         const px = pkt.from.x + (pkt.to.x - pkt.from.x) * pkt.t;
         const py = pkt.from.y + (pkt.to.y - pkt.from.y) * pkt.t;
 
-        ctx.strokeStyle = signalSoft;
-        ctx.lineWidth = 1.5;
+        ctx.strokeStyle = signalLine;
         ctx.beginPath();
         ctx.moveTo(pkt.from.x, pkt.from.y);
         ctx.lineTo(px, py);
         ctx.stroke();
 
         ctx.fillStyle = signalColor;
-        ctx.beginPath();
-        ctx.arc(px, py, 4.5, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(px - 2, py - 2, 4, 4);
 
         if (pkt.t < 1) {
           nextPackets.push(pkt);
         } else {
           pkt.to.pulse = 1;
-          if (pkt.hopsLeft > 0 && nextPackets.length < 64) {
+          if (pkt.hopsLeft > 0 && nextPackets.length < 48) {
             const candidates = findNeighbors(pkt.to).filter(
               (c) => c !== pkt.from
             );
@@ -335,10 +266,10 @@ export function NetworkHero() {
   const marqueeBlock = PROFILE.marquee.map((item, index) => (
     <span
       key={`${item}-${index}`}
-      className="inline-flex items-center gap-5 px-3 font-mono text-sm sm:text-base font-medium tracking-wider uppercase text-[var(--ink)]"
+      className="inline-flex items-center gap-6 px-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]"
     >
-      <span>{item}</span>
-      <span className="text-[var(--accent)]">✦</span>
+      <span className="text-[#ECEEEB]">{item}</span>
+      <span className="text-[#23282D]">/</span>
     </span>
   ));
 
@@ -346,93 +277,95 @@ export function NetworkHero() {
     <section
       id="hero"
       ref={sectionRef}
-      data-bp-tag="SEC.00 // NETWORK_HERO"
+      data-bp-tag="HERO"
       onPointerDown={handleHeroPointerDown}
-      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden border-b border-[var(--border)] select-none"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden border-b border-[#23282D] bg-[#0B0D0E]"
     >
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="absolute inset-0 h-full w-full touch-pan-y cursor-crosshair"
+        className="absolute inset-0 h-full w-full touch-pan-y"
       />
 
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_15%,rgba(11,13,14,0.72)_85%)]"
-      />
-
-      {/* Top technical header bar */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 pt-6 sm:px-8">
-        <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/85 px-3 py-1 font-mono text-[11px] tracking-widest text-[var(--muted)] backdrop-blur-md">
-          <span className="h-2 w-2 rounded-full bg-[var(--accent)] animate-pulse" />
-          <span>SYS.NODE // BEKASI, ID</span>
-        </div>
-        <div className="hidden sm:inline-flex items-center gap-2 font-mono text-[11px] tracking-wider text-[var(--muted)]">
-          <Radio className="h-3.5 w-3.5 text-[var(--accent)]" />
-          <span>PACKET SIMULATOR READY — CLICK ANYWHERE</span>
+      {/* Top Editorial Hairline Bar */}
+      <div className="relative z-10 w-full border-b border-[#23282D] bg-[#0B0D0E]/90">
+        <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-3.5 sm:px-8">
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#ECEEEB]">
+            ANDIKA SAID
+          </span>
+          <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+            FULL STACK DEVELOPER
+          </span>
         </div>
       </div>
 
-      {/* Center Kinetic Editorial Title */}
-      <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center px-5 py-12 text-center pointer-events-none">
-        <h1
-          aria-label="Andika Said"
-          className="font-display text-[clamp(3.75rem,15vw,11.5rem)] font-extrabold leading-[0.86] tracking-tight text-[var(--ink)]"
-        >
-          {TITLE_LINES.map((line, lineIdx) => (
-            <span key={line.word} className="block">
-              {line.chars.map(({ char, idx }) => (
-                <span
-                  key={`${line.word}-${idx}`}
-                  ref={(el) => {
-                    letterRefs.current[idx] = el;
-                  }}
-                  aria-hidden="true"
-                  className="inline-block will-change-transform transition-[transform,color] duration-200 ease-out"
-                >
-                  {char}
-                </span>
+      {/* Main Asymmetric Editorial Grid */}
+      <div className="relative z-10 mx-auto my-auto w-full max-w-6xl px-5 py-14 sm:px-8 lg:py-20 pointer-events-none">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-end lg:gap-8">
+          {/* Left Column: Monumental Display Typography */}
+          <div className="lg:col-span-8">
+            <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+              PORTOFOLIO REKAYASA PERANGKAT LUNAK &amp; JARINGAN
+            </p>
+
+            <h1 className="font-display text-[clamp(3.5rem,11vw,8.25rem)] font-extrabold uppercase leading-[0.9] tracking-tight text-[#ECEEEB]">
+              ANDIKA
+              <br />
+              SAID<span className="text-[var(--accent)]">.</span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-base sm:text-lg leading-relaxed text-[#8B949E]">
+              Membangun aplikasi web full-stack, sistem backend enterprise,
+              Decision Support System, dan konfigurasi infrastruktur jaringan
+              MikroTik.
+            </p>
+
+            <div className="mt-8 flex flex-wrap items-center gap-3 pointer-events-auto">
+              <a
+                href="#proyek"
+                onPointerEnter={() => playTick()}
+                onClick={() => playSwitch()}
+                className="inline-flex items-center gap-2.5 rounded-md bg-[var(--accent)] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#0B0D0E] transition-opacity hover:opacity-90"
+              >
+                <span>Lihat Proyek</span>
+                <ArrowDownRight className="h-4 w-4" />
+              </a>
+
+              <a
+                href={PROFILE.cvPath}
+                download
+                onPointerEnter={() => playTick()}
+                onClick={() => playSwitch()}
+                className="inline-flex items-center gap-2.5 rounded-md border border-[#23282D] bg-[#131619] px-5 py-3 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#ECEEEB] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                <span>Unduh CV</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Technical Specification Block */}
+          <div className="border-t border-[#23282D] pt-6 lg:col-span-4 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+            <dl className="divide-y divide-[#23282D]">
+              {HERO_SPECS.map((spec) => (
+                <div key={spec.label} className="py-3.5 first:pt-0 last:pb-0">
+                  <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+                    {spec.label}
+                  </dt>
+                  <dd className="mt-1 text-sm font-medium text-[#ECEEEB]">
+                    {spec.value}
+                  </dd>
+                </div>
               ))}
-              {lineIdx === 0 ? <span className="sr-only"> </span> : null}
-            </span>
-          ))}
-        </h1>
-
-        <p className="mt-6 max-w-2xl text-base sm:text-lg md:text-xl font-medium text-[var(--ink)]/90">
-          {PROFILE.subtitle}
-        </p>
-        <p className="mt-2 font-mono text-xs text-[var(--muted)]">
-          [Sentuh atau klik kanvas untuk mengirim paket data jaringan]
-        </p>
-
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 pointer-events-auto">
-          <a
-            href="#proyek"
-            onPointerEnter={() => playTick()}
-            onClick={() => playSwitch()}
-            className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[#06110D] transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
-          >
-            <span>Lihat Proyek</span>
-            <ArrowDownRight className="h-4 w-4" />
-          </a>
-
-          <a
-            href={PROFILE.cvPath}
-            download
-            onPointerEnter={() => playTick()}
-            onClick={() => playSwitch()}
-            className="inline-flex items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--surface)]/90 px-6 py-3 text-sm font-semibold text-[var(--ink)] backdrop-blur-md transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
-          >
-            <Download className="h-4 w-4" />
-            <span>Unduh CV</span>
-          </a>
+            </dl>
+          </div>
         </div>
       </div>
 
-      {/* Infinite Kinetic Marquee Strip */}
+      {/* Bottom Hairline Stack Strip */}
       <div
         aria-hidden="true"
-        className="relative z-10 w-full overflow-hidden border-t border-[var(--border)] bg-[var(--surface)]/90 py-3.5 backdrop-blur-md"
+        className="relative z-10 w-full overflow-hidden border-t border-[#23282D] bg-[#131619] py-3"
       >
         <div className="animate-marquee">
           <div className="flex shrink-0 items-center">

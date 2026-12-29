@@ -3,23 +3,9 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
-import {
-  ArrowUpRight,
-  CheckCircle2,
-  Cpu,
-  Lock,
-  Terminal,
-  Wrench,
-  X,
-} from "lucide-react";
+import { ArrowUpRight, Lock, X } from "lucide-react";
 import { PROJECTS, type Project } from "@/data/portfolio";
 import { playSwitch, playTick } from "@/lib/sfx";
-
-const CATEGORY_LABELS: Record<Project["category"], string> = {
-  data: "DATA & DSS",
-  web: "WEB SYSTEM",
-  mobile: "MOBILE & BOT",
-};
 
 export function ProjectShowcase() {
   const [activeProject, setActiveProject] = useState<Project | null>(null);
@@ -56,99 +42,82 @@ export function ProjectShowcase() {
   };
 
   const activeImg = activeProject?.images[0];
-  const showFallback = !activeImg || Boolean(activeImg && failedImages[activeImg]);
+  const showFallback =
+    !activeImg || Boolean(activeImg && failedImages[activeImg]);
 
   return (
     <section
       id="proyek"
-      data-bp-tag="SEC.01 // PROJECT_SHOWCASE"
+      data-bp-tag="PROYEK"
       className="relative mx-auto w-full max-w-6xl px-5 py-24 sm:px-8"
     >
-      <div className="mb-14 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-        <div>
-          <p className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
-            01 // SELECTED WORKS
-          </p>
-          <h2 className="mt-2 font-display text-4xl font-extrabold tracking-tight sm:text-5xl md:text-6xl">
-            Sistem yang Sudah Dibangun
-          </h2>
-        </div>
-        <p className="max-w-sm text-sm text-[var(--muted)]">
-          Klik kartu proyek untuk membuka spesifikasi arsitektur, alur{" "}
-          <span className="text-[var(--ink)] font-medium">
-            Masalah → Solusi → Output
-          </span>
-          , serta konteks implementasi.
+      {/* Asymmetric Editorial Section Header + Hairline Divider */}
+      <div className="border-b border-[#23282D] pb-6">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+          STUDI KASUS &amp; IMPLEMENTASI
         </p>
+        <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <h2 className="font-display text-4xl font-extrabold leading-[0.9] tracking-tight text-[#ECEEEB] sm:text-5xl">
+            Proyek
+          </h2>
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+            {PROJECTS.length} SISTEM TERDOKUMENTASI
+          </p>
+        </div>
       </div>
 
-      <div className="relative flex flex-col gap-8 pb-8">
-        {PROJECTS.map((project, idx) => (
-          <article
-            key={project.id}
-            data-bp-container=""
-            style={{ top: `${76 + idx * 18}px` }}
-            className="sticky"
-          >
+      {/* Crisp Ledger Rows */}
+      <div className="divide-y divide-[#23282D] border-b border-[#23282D]">
+        {PROJECTS.map((project) => (
+          <article key={project.id} data-bp-container="">
             <button
               type="button"
               onPointerEnter={() => playTick()}
               onClick={() => handleOpen(project)}
-              className="group relative w-full rounded-2xl border border-[var(--border)] bg-[#131619] p-6 sm:p-9 text-left transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-[var(--accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] shadow-[0_-8px_30px_rgba(0,0,0,0.45)] cursor-pointer"
+              className="group grid w-full grid-cols-1 gap-4 bg-[#0B0D0E] py-8 text-left transition-colors hover:bg-[#131619] sm:px-4 lg:grid-cols-12 lg:items-start lg:gap-6 cursor-pointer focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)]"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border)] pb-4">
-                <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs">
-                  <span className="rounded bg-[var(--bg)] px-2 py-0.5 font-bold text-[var(--accent)] border border-[var(--border)]">
-                    #{project.index}
-                  </span>
-                  <span className="text-[var(--muted)]">
-                    {CATEGORY_LABELS[project.category]}
-                  </span>
-                  <span className="text-[var(--border)]">/</span>
-                  <span className="text-[var(--ink)]/90">{project.company}</span>
-                </div>
+              {/* Col 1: Index & Period */}
+              <div className="flex items-center justify-between lg:col-span-2 lg:flex-col lg:items-start lg:gap-1.5">
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+                  {project.index}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#8B949E]">
+                  {project.period}
+                </span>
+              </div>
 
-                <div className="flex items-center gap-2 font-mono text-xs">
-                  {project.featured ? (
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--accent)]/40 bg-[var(--accent)]/10 px-2.5 py-0.5 text-[11px] font-semibold text-[var(--accent)]">
-                      <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
-                      FEATURED
+              {/* Col 2: Title, Company, Role */}
+              <div className="lg:col-span-4">
+                <h3 className="font-display text-2xl font-bold leading-[1.05] tracking-tight text-[#ECEEEB] transition-colors group-hover:text-[var(--accent)] sm:text-3xl">
+                  {project.title}
+                </h3>
+                <p className="mt-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[#8B949E]">
+                  {project.company}
+                </p>
+              </div>
+
+              {/* Col 3: Summary & Tech Stack */}
+              <div className="lg:col-span-5">
+                <p className="text-sm leading-relaxed text-[#8B949E]">
+                  {project.summary}
+                </p>
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {project.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded border border-[#23282D] bg-[#131619] px-2 py-0.5 font-mono text-[11px] text-[#ECEEEB]"
+                    >
+                      {tag}
                     </span>
-                  ) : null}
-                  <span className="text-[var(--muted)]">{project.period}</span>
+                  ))}
                 </div>
               </div>
 
-              <div className="mt-6 grid gap-6 md:grid-cols-[1fr_auto] md:items-end">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[var(--muted)]">
-                    {project.role}
-                  </p>
-                  <h3 className="mt-1.5 font-display text-3xl font-extrabold tracking-tight text-[var(--ink)] transition-colors group-hover:text-[var(--accent)] sm:text-4xl md:text-5xl">
-                    {project.title}
-                  </h3>
-                  <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-[var(--muted)]">
-                    {project.summary}
-                  </p>
-
-                  <div className="mt-6 flex flex-wrap gap-2">
-                    {project.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-md border border-[var(--border)] bg-[var(--bg)]/80 px-2.5 py-1 font-mono text-xs text-[var(--ink)]/85 transition-colors group-hover:border-[var(--accent)]/35"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-2 self-start md:self-end font-mono text-xs font-semibold uppercase tracking-wider text-[var(--muted)] group-hover:text-[var(--accent)]">
-                  <span>Studi Kasus</span>
-                  <span className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--bg)] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:border-[var(--accent)]">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
+              {/* Col 4: Action Arrow */}
+              <div className="hidden lg:col-span-1 lg:flex lg:justify-end">
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#23282D] bg-[#131619] text-[#8B949E] transition-colors group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]">
+                  <ArrowUpRight className="h-4 w-4" />
+                </span>
               </div>
             </button>
           </article>
@@ -168,53 +137,54 @@ export function ProjectShowcase() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
+              transition={{ duration: 0.18 }}
               onClick={handleClose}
-              className="fixed inset-0 bg-black/75 backdrop-blur-sm"
+              className="fixed inset-0 bg-black/80"
             />
 
             <motion.aside
               initial={{ x: "100%" }}
               animate={{ x: 0 }}
               exit={{ x: "100%" }}
-              transition={{ type: "spring", stiffness: 340, damping: 34 }}
-              className="relative z-10 flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-[var(--border)] bg-[#0E1113] shadow-2xl"
+              transition={{ type: "tween", duration: 0.24, ease: "easeOut" }}
+              className="relative z-10 flex h-full w-full max-w-2xl flex-col overflow-y-auto border-l border-[#23282D] bg-[#0B0D0E]"
             >
-              <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[var(--border)] bg-[#0E1113]/90 px-6 py-4 backdrop-blur-md">
-                <div className="flex items-center gap-2 font-mono text-xs">
-                  <span className="text-[var(--accent)] font-bold">
-                    CASE//{activeProject.index}
+              <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#23282D] bg-[#0B0D0E] px-6 py-4">
+                <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+                  <span className="text-[var(--accent)]">
+                    {activeProject.index}
                   </span>
-                  <span className="text-[var(--muted)]">·</span>
-                  <span className="text-[var(--muted)]">
-                    {activeProject.company}
-                  </span>
+                  <span>/</span>
+                  <span>{activeProject.company}</span>
                 </div>
                 <button
                   type="button"
                   onClick={handleClose}
-                  aria-label="Tutup studi kasus"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--ink)] cursor-pointer"
+                  aria-label="Tutup detail proyek"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded border border-[#23282D] bg-[#131619] text-[#8B949E] transition-colors hover:border-[var(--accent)] hover:text-[#ECEEEB] cursor-pointer"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="p-6 sm:p-8 space-y-7">
+              <div className="space-y-6 p-6 sm:p-8">
                 <div>
+                  <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+                    {activeProject.role} · {activeProject.period}
+                  </p>
                   <h3
                     id="case-study-title"
-                    className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--ink)]"
+                    className="mt-2 font-display text-3xl font-extrabold leading-[0.95] tracking-tight text-[#ECEEEB] sm:text-4xl"
                   >
                     {activeProject.title}
                   </h3>
-                  <p className="mt-2 text-sm sm:text-base leading-relaxed text-[var(--muted)]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#8B949E]">
                     {activeProject.summary}
                   </p>
                 </div>
 
-                {/* Preview Image with Clean Schematic Fallback */}
-                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
+                {/* Preview Image */}
+                <div className="relative aspect-[16/9] w-full overflow-hidden rounded-lg border border-[#23282D] bg-[#131619]">
                   {!showFallback && activeImg ? (
                     <Image
                       src={activeImg}
@@ -230,51 +200,32 @@ export function ProjectShowcase() {
                       }
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_top,#1a2228,#0e1113)] p-6 text-center">
-                      <Terminal className="h-8 w-8 text-[var(--accent)]" />
-                      <p className="font-mono text-xs uppercase tracking-widest text-[var(--accent)]">
-                        SYSTEM SCHEMATIC // {activeProject.index}
+                    <div className="flex h-full w-full flex-col items-start justify-end p-6">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+                        DOKUMENTASI VISUAL TIDAK PUBLIK
                       </p>
-                      <p className="font-display text-xl font-bold text-[var(--ink)]">
+                      <p className="mt-1 font-display text-xl font-bold text-[#ECEEEB]">
                         {activeProject.title}
-                      </p>
-                      <p className="font-mono text-[11px] text-[var(--muted)]">
-                        {activeProject.tags.join(" · ")}
                       </p>
                     </div>
                   )}
                 </div>
 
-                {/* NDA / Private Note Badge */}
-                {activeProject.privateNote ? (
-                  <div className="flex items-start gap-3 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
-                    <Lock className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
-                    <div>
-                      <p className="font-mono font-semibold uppercase tracking-wider text-amber-300">
-                        CONFIDENTIAL / NDA NOTICE
-                      </p>
-                      <p className="mt-0.5 text-amber-200/90">
-                        {activeProject.privateNote}
-                      </p>
-                    </div>
-                  </div>
-                ) : null}
-
-                {/* Aside Metadata Grid */}
-                <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {/* Metadata Grid */}
+                <div className="grid grid-cols-2 border-t border-l border-[#23282D] sm:grid-cols-4">
                   {activeProject.aside.map((meta) => (
                     <div
                       key={meta.k}
-                      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-3"
+                      className="border-r border-b border-[#23282D] bg-[#131619] p-3.5"
                     >
-                      <p className="font-mono text-[10px] uppercase tracking-wider text-[var(--muted)]">
+                      <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
                         {meta.k}
                       </p>
                       <p
-                        className={`mt-1 text-xs sm:text-sm font-semibold ${
+                        className={`mt-1 text-xs font-semibold ${
                           meta.accent
                             ? "text-[var(--accent)]"
-                            : "text-[var(--ink)]"
+                            : "text-[#ECEEEB]"
                         }`}
                       >
                         {meta.v}
@@ -283,49 +234,56 @@ export function ProjectShowcase() {
                   ))}
                 </div>
 
-                {/* Masalah -> Solusi -> Output */}
-                <div className="space-y-4">
-                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-                    <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-rose-400">
-                      <Cpu className="h-4 w-4" />
-                      <span>01 · Masalah</span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]/90">
+                {/* NDA Note */}
+                {activeProject.privateNote ? (
+                  <div className="flex items-center gap-3 rounded-md border border-[#23282D] bg-[#131619] px-4 py-3">
+                    <Lock className="h-3.5 w-3.5 shrink-0 text-[#8B949E]" />
+                    <p className="font-mono text-xs text-[#8B949E]">
+                      {activeProject.privateNote}
+                    </p>
+                  </div>
+                ) : null}
+
+                {/* Masalah / Solusi / Output */}
+                <div className="divide-y divide-[#23282D] rounded-lg border border-[#23282D] bg-[#131619]">
+                  <div className="p-5">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+                      01 / MASALAH
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#ECEEEB]">
                       {activeProject.problem}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-                    <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                      <Wrench className="h-4 w-4" />
-                      <span>02 · Solusi Arsitektur</span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]/90">
+                  <div className="p-5">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+                      02 / SOLUSI
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#ECEEEB]">
                       {activeProject.solution}
                     </p>
                   </div>
 
-                  <div className="rounded-xl border border-[var(--accent)]/35 bg-[var(--accent)]/8 p-5">
-                    <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]">
-                      <CheckCircle2 className="h-4 w-4" />
-                      <span>03 · Output & Dampak</span>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-[var(--ink)]">
+                  <div className="p-5">
+                    <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[var(--accent)]">
+                      03 / OUTPUT
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-[#ECEEEB]">
                       {activeProject.output}
                     </p>
                   </div>
                 </div>
 
-                {/* Tech Tags */}
+                {/* Tags */}
                 <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[var(--muted)] mb-2.5">
-                    Teknologi & Instrumen
+                  <p className="mb-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+                    STACK
                   </p>
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex flex-wrap gap-1.5">
                     {activeProject.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="rounded-md border border-[var(--border)] bg-[var(--surface)] px-3 py-1 font-mono text-xs text-[var(--ink)]"
+                        className="rounded border border-[#23282D] bg-[#131619] px-2.5 py-1 font-mono text-xs text-[#ECEEEB]"
                       >
                         {tag}
                       </span>
