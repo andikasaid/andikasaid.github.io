@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { motion } from "motion/react";
 import { Layers, Volume2, VolumeX } from "lucide-react";
 import {
   isSfxEnabled,
@@ -11,15 +12,16 @@ import {
 } from "@/lib/sfx";
 
 const NAV_ITEMS = [
-  { label: "Proyek", href: "#proyek" },
-  { label: "Skill", href: "#stack" },
-  { label: "Pengalaman", href: "#jejak" },
-  { label: "Sertifikat", href: "#sertif" },
-  { label: "Kontak", href: "#kontak" },
+  { id: "proyek", label: "Proyek", href: "#proyek" },
+  { id: "stack", label: "Skill", href: "#stack" },
+  { id: "jejak", label: "Pengalaman", href: "#jejak" },
+  { id: "sertif", label: "Sertifikat", href: "#sertif" },
+  { id: "kontak", label: "Kontak", href: "#kontak" },
 ] as const;
 
 export function BlueprintHud() {
   const [blueprint, setBlueprint] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
   const sfxOn = useSyncExternalStore(subscribeSfx, isSfxEnabled, () => false);
 
   const cursorRef = useRef<HTMLSpanElement | null>(null);
@@ -48,6 +50,30 @@ export function BlueprintHud() {
       setSfxEnabled(false);
     }
   };
+
+  useEffect(() => {
+    const sectionIds = ["hero", ...NAV_ITEMS.map((item) => item.id)];
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            setActiveSection(id === "hero" ? "" : id);
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -50% 0px", threshold: 0 }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     if (!blueprint) return;
@@ -99,7 +125,9 @@ export function BlueprintHud() {
   return (
     <>
       {blueprint ? (
-        <aside
+        <motion.aside
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
           aria-label="Blueprint Telemetry HUD"
           className="fixed top-3 right-3 z-50 pointer-events-none select-none rounded border border-dashed border-[var(--blueprint)]/60 bg-[#081017] px-3 py-2 font-mono text-[10px] leading-relaxed text-[var(--blueprint)]"
         >
@@ -120,25 +148,49 @@ export function BlueprintHud() {
               60
             </span>
           </div>
-        </aside>
+        </motion.aside>
       ) : null}
 
-      <header className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 max-w-[96vw]">
+      <motion.header
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+        className="fixed bottom-4 left-1/2 z-40 -translate-x-1/2 max-w-[96vw]"
+      >
         <nav
           aria-label="Navigasi Utama"
-          className="flex items-center gap-1 rounded-lg border border-[#23282D] bg-[#131619]/95 p-1"
+          className="flex items-center gap-1 rounded-lg border border-[#23282D] bg-[#131619]/95 p-1 backdrop-blur-md"
         >
           <div className="flex items-center overflow-x-auto no-scrollbar">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onPointerEnter={() => playTick()}
-                className="rounded px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-[#8B949E] transition-colors hover:bg-[#0B0D0E] hover:text-[#ECEEEB] whitespace-nowrap"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onPointerEnter={() => playTick()}
+                  onClick={() => playSwitch()}
+                  className={`relative rounded px-2.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors whitespace-nowrap ${
+                    isActive
+                      ? "text-[#ECEEEB]"
+                      : "text-[#8B949E] hover:text-[#ECEEEB]"
+                  }`}
+                >
+                  {isActive ? (
+                    <motion.span
+                      layoutId="hud-active-nav"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 32,
+                      }}
+                      className="absolute inset-0 rounded border border-[var(--accent)]/50 bg-[#0B0D0E]"
+                    />
+                  ) : null}
+                  <span className="relative z-10">{item.label}</span>
+                </a>
+              );
+            })}
           </div>
 
           <span
@@ -182,7 +234,7 @@ export function BlueprintHud() {
             </button>
           </div>
         </nav>
-      </header>
+      </motion.header>
     </>
   );
 }

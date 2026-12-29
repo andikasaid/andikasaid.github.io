@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowUpRight, X } from "lucide-react";
@@ -16,6 +16,101 @@ function matchesFilter(cert: Cert, filter: CertFilter): boolean {
   if (filter === "Utama") return cert.featured;
   if (filter === "Networking") return cert.domain === "networking";
   return cert.domain === "programming";
+}
+
+interface TiltCertCardProps {
+  cert: Cert;
+  onSelect: (cert: Cert) => void;
+}
+
+function TiltCertCard({ cert, onSelect }: TiltCertCardProps) {
+  const cardRef = useRef<HTMLButtonElement | null>(null);
+  const glareRef = useRef<HTMLDivElement | null>(null);
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const el = cardRef.current;
+    const glare = glareRef.current;
+    if (!el) return;
+
+    const rect = el.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width;
+    const py = (e.clientY - rect.top) / rect.height;
+
+    const rotateY = ((px - 0.5) * 10).toFixed(2);
+    const rotateX = ((0.5 - py) * 10).toFixed(2);
+
+    el.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translate3d(0, -2px, 0)`;
+
+    if (glare) {
+      glare.style.opacity = "1";
+      glare.style.transform = `translate3d(${(px * 100 - 50).toFixed(1)}%, ${(
+        py * 100 -
+        50
+      ).toFixed(1)}%, 0)`;
+    }
+  };
+
+  const handlePointerLeave = () => {
+    if (cardRef.current) {
+      cardRef.current.style.transform = "";
+    }
+    if (glareRef.current) {
+      glareRef.current.style.opacity = "0";
+    }
+  };
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{
+        opacity: { duration: 0.2 },
+        layout: { type: "spring", stiffness: 380, damping: 32 },
+      }}
+      data-bp-container=""
+    >
+      <button
+        ref={cardRef}
+        type="button"
+        onPointerEnter={() => playTick()}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        onClick={() => {
+          playSwitch();
+          onSelect(cert);
+        }}
+        className="group relative flex h-full w-full flex-col justify-between overflow-hidden rounded-lg border border-[#23282D] bg-[#131619]/75 p-6 text-left transition-[transform,border-color,background-color] duration-200 ease-out hover:border-[var(--accent)]/60 hover:bg-[#131619] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] will-change-transform cursor-pointer"
+      >
+        {/* Subtle GPU-safe Directional Sheen */}
+        <div
+          ref={glareRef}
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(16,185,129,0.1)_0%,transparent_65%)] opacity-0 transition-opacity duration-200 will-change-transform"
+        />
+
+        <div className="relative z-10">
+          <div className="flex items-center justify-between gap-2">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
+              {cert.org}
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#8B949E] transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-[var(--accent)]" />
+          </div>
+
+          <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight text-[#ECEEEB] transition-colors group-hover:text-[var(--accent)]">
+            {cert.title}
+          </h3>
+        </div>
+
+        <div className="relative z-10 mt-6 flex items-center justify-between border-t border-[#23282D] pt-3 font-mono text-[11px] text-[#8B949E]">
+          <span className="truncate pr-2">{cert.credId}</span>
+          <span className="shrink-0">{cert.date.split("–")[0].trim()}</span>
+        </div>
+      </button>
+    </motion.div>
+  );
 }
 
 export function CertGrid() {
@@ -57,7 +152,13 @@ export function CertGrid() {
       data-bp-tag="SERTIFIKAT"
       className="relative mx-auto w-full max-w-6xl px-5 py-24 sm:px-8"
     >
-      <div className="flex flex-col gap-6 border-b border-[#23282D] pb-6 md:flex-row md:items-end md:justify-between">
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-80px" }}
+        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+        className="flex flex-col gap-6 border-b border-[#23282D] pb-6 md:flex-row md:items-end md:justify-between"
+      >
         <div>
           <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
             LISENSI &amp; PELATIHAN
@@ -67,7 +168,7 @@ export function CertGrid() {
           </h2>
         </div>
 
-        {/* Segmented Sharp Filter Bar */}
+        {/* Shared-Layout Animated Filter Bar */}
         <div
           role="tablist"
           aria-label="Filter Sertifikat"
@@ -86,53 +187,41 @@ export function CertGrid() {
                   playSwitch();
                   setActiveFilter(filter);
                 }}
-                className={`rounded border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
+                className={`relative rounded border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer ${
                   active
-                    ? "border-[var(--accent)] bg-[#131619] text-[var(--accent)]"
-                    : "border-[#23282D] bg-[#0B0D0E] text-[#8B949E] hover:border-[#8B949E]/50 hover:text-[#ECEEEB]"
+                    ? "border-[var(--accent)] text-[var(--accent)]"
+                    : "border-[#23282D] bg-[#0B0D0E] text-[#8B949E] hover:text-[#ECEEEB]"
                 }`}
               >
-                {filter}
+                {active ? (
+                  <motion.span
+                    layoutId="cert-filter-indicator"
+                    transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                    className="absolute inset-0 rounded bg-[#131619]"
+                  />
+                ) : null}
+                <span className="relative z-10">{filter}</span>
               </button>
             );
           })}
         </div>
-      </div>
+      </motion.div>
 
-      {/* Crisp Hairline Grid */}
-      <div className="mt-8 grid grid-cols-1 border-t border-l border-[#23282D] sm:grid-cols-2 lg:grid-cols-3">
-        {filteredCerts.map((cert) => (
-          <button
-            key={cert.id}
-            type="button"
-            data-bp-container=""
-            onPointerEnter={() => playTick()}
-            onClick={() => {
-              playSwitch();
-              setSelectedCert(cert);
-            }}
-            className="group flex flex-col justify-between border-r border-b border-[#23282D] bg-[#0B0D0E] p-6 text-left transition-colors hover:bg-[#131619] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[var(--accent)] cursor-pointer"
-          >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#8B949E]">
-                  {cert.org}
-                </span>
-                <ArrowUpRight className="h-3.5 w-3.5 text-[#8B949E] transition-colors group-hover:text-[var(--accent)]" />
-              </div>
-
-              <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight text-[#ECEEEB] transition-colors group-hover:text-[var(--accent)]">
-                {cert.title}
-              </h3>
-            </div>
-
-            <div className="mt-6 flex items-center justify-between border-t border-[#23282D] pt-3 font-mono text-[11px] text-[#8B949E]">
-              <span className="truncate pr-2">{cert.credId}</span>
-              <span className="shrink-0">{cert.date.split("–")[0].trim()}</span>
-            </div>
-          </button>
-        ))}
-      </div>
+      {/* 3D Tilt + FLIP Animated Grid */}
+      <motion.div
+        layout
+        className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3"
+      >
+        <AnimatePresence mode="popLayout">
+          {filteredCerts.map((cert) => (
+            <TiltCertCard
+              key={cert.id}
+              cert={cert}
+              onSelect={setSelectedCert}
+            />
+          ))}
+        </AnimatePresence>
+      </motion.div>
 
       {/* Proof Modal Viewer */}
       <AnimatePresence>
@@ -147,7 +236,7 @@ export function CertGrid() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              transition={{ duration: 0.16 }}
+              transition={{ duration: 0.18 }}
               onClick={() => {
                 playSwitch();
                 setSelectedCert(null);
@@ -156,10 +245,10 @@ export function CertGrid() {
             />
 
             <motion.div
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 8 }}
-              transition={{ duration: 0.18 }}
+              initial={{ opacity: 0, scale: 0.95, y: 10 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 10 }}
+              transition={{ type: "spring", stiffness: 380, damping: 30 }}
               className="relative z-10 max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-lg border border-[#23282D] bg-[#0B0D0E] p-6"
             >
               <div className="flex items-start justify-between gap-4 border-b border-[#23282D] pb-4">
