@@ -1,36 +1,28 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
-import { Playfair_Display, Inter, IBM_Plex_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, JetBrains_Mono } from "next/font/google";
 import { MotionLenisProvider } from "@/components/providers/MotionLenisProvider";
 import "./globals.css";
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
+const jakarta = Plus_Jakarta_Sans({
+  variable: "--font-jakarta",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+});
+
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-  display: "swap",
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
-
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-plex-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
   display: "swap",
 });
 
 const FAVICON_SVG_DATA_URI =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23f2f0e9' stroke='%230a0a0a' stroke-width='3'/%3E%3Ctext x='32' y='43' font-size='28' font-family='Georgia,serif' font-weight='700' fill='%230a0a0a' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070E20' stroke='%2338BDF8' stroke-width='3'/%3E%3Ctext x='32' y='42' font-size='26' font-family='sans-serif' font-weight='800' fill='%23F8FAFC' text-anchor='middle'%3EAS%3C/text%3E%3C/svg%3E";
 
 export const viewport: Viewport = {
-  themeColor: "#f2f0e9",
+  themeColor: "#060D1E",
   width: "device-width",
   initialScale: 1,
 };
@@ -86,9 +78,9 @@ export default function RootLayout({
   return (
     <html
       lang="id"
-      className={`${playfair.variable} ${inter.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#f2f0e9] text-[#0a0a0a]">
+      <body className="min-h-full flex flex-col bg-[var(--bg)] text-[var(--ink)]">
         <MotionLenisProvider>{children}</MotionLenisProvider>
       </body>
     </html>

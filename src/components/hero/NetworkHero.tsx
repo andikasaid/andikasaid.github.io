@@ -1,436 +1,692 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useRef } from "react";
+import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
-import { PROFILE } from "@/data/portfolio";
-import { playPop, playSwitch, playTick } from "@/lib/sfx";
+import {
+  Check,
+  ChevronDown,
+  Code2,
+  Cpu,
+  Download,
+  Gauge,
+  GraduationCap,
+  Send,
+} from "lucide-react";
+import { CERTS, PROFILE } from "@/data/portfolio";
+import { playSwitch, playTick } from "@/lib/sfx";
 
 if (typeof window !== "undefined") {
   gsap.registerPlugin(ScrollTrigger, useGSAP);
 }
 
-interface GlyphCell {
-  row: number;
-  col: number;
-  x: number;
-  base: string;
-  glyph: string;
-  morphed: boolean;
-  disp: number;
-  vel: number;
-}
-
-// Resting pool built from Andika Said's identity & stack letters
-const BASE_GLYPHS = "ANDIKASAIDnetPyC#SQL";
-
-// Hover morph pool: technical / engineering & phonetic code glyphs
-const MORPH_GLYPHS = [
-  "λ",
-  "∑",
-  "∆",
-  "⌘",
-  "⌗",
-  "≡",
-  "Ø",
-  "µ",
-  "π",
-  "∫",
-  "≈",
-  "◊",
-  "∂",
-  "⊕",
+const MARQUEE_ROW_1 = [
+  "Next.js",
+  "TypeScript",
+  ".NET MVC",
+  "Python",
+  "SQL Server",
+  "MikroTik",
+  "Laravel",
+  "Streamlit",
 ];
 
-const MANIFESTO_LINES = [
-  { text: "Membangun sistem web", italic: false, offsetVw: 13 },
-  { text: "dari arsitektur basis data", italic: false, offsetVw: -9 },
+const MARQUEE_ROW_2 = [
+  "React",
+  "C#",
+  "Pandas",
+  "Android",
+  "SQLite",
+  "VLAN & Routing",
+  "Git & GitHub",
+  "Power BI",
+];
+
+const BIO_PARAGRAPH_1 =
+  "Saya lulusan D3 Manajemen Informatika Politeknik Astra (ASTRAtech) yang membangun aplikasi web full-stack, sistem backend enterprise, Decision Support System, serta infrastruktur jaringan komputer.";
+
+const BIO_PARAGRAPH_2 =
+  "Tujuan saya sederhana: menerjemahkan masalah operasional nyata menjadi perangkat lunak yang rapi, terukur, dan siap berjalan stabil di lingkungan produksi.";
+
+const QUICK_JOURNEY = [
   {
-    text: "hingga paket data di jaringan —",
-    italic: true,
-    offsetVw: 16,
-    fadeIn: true,
+    period: "Feb – Jul 2026",
+    title: "Full Stack Developer Intern, PT Suryaraya Rubberindo Industries",
+    desc: "Membangun Inventory Decision Support System (DSS) end-to-end berbasis Python, Pandas, dan Streamlit.",
+    accent: "bg-emerald-400",
   },
-  { text: "terukur, bersih, dan siap produksi.", italic: false, offsetVw: -12 },
-  { text: "Lulusan Politeknik Astra,", italic: false, offsetVw: 8 },
-  { text: "berbasis di Bekasi.", italic: false, offsetVw: -6 },
+  {
+    period: "Mei – Okt 2025",
+    title: "Backend Developer, Proyek Industri PT GS Battery",
+    desc: "Mengembangkan backend ASP.NET MVC, SQL Server, ekstraksi OCR hasil MCU, dan bulk import Excel.",
+    accent: "bg-blue-400",
+  },
+  {
+    period: "Des 2025 – Des 2028",
+    title: "MikroTik Certified Network Associate (MTCNA)",
+    desc: "Sertifikasi kompetensi resmi RouterOS No. 2512NA1105 (routing, firewall, NAT, wireless, QoS).",
+    accent: "bg-cyan-400",
+  },
 ] as const;
 
 export function NetworkHero() {
-  const wrapperRef = useRef<HTMLDivElement | null>(null);
-  const heroRef = useRef<HTMLElement | null>(null);
-  const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const headlineRef = useRef<HTMLHeadingElement | null>(null);
-  const sublineRef = useRef<HTMLDivElement | null>(null);
-  const manifestoRef = useRef<HTMLElement | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const pinTrackRef = useRef<HTMLDivElement | null>(null);
+  const greetingRef = useRef<HTMLDivElement | null>(null);
+  const blueStageRef = useRef<HTMLDivElement | null>(null);
+  const phoneMockRef = useRef<HTMLDivElement | null>(null);
+  const leftCopyRef = useRef<HTMLDivElement | null>(null);
+  const rightNameRef = useRef<HTMLDivElement | null>(null);
+  const pillTopLeftRef = useRef<HTMLDivElement | null>(null);
+  const pillBottomRightRef = useRef<HTMLDivElement | null>(null);
+  const ringCircleRef = useRef<SVGCircleElement | null>(null);
+  const certCountRef = useRef<HTMLSpanElement | null>(null);
+  const bioContainerRef = useRef<HTMLDivElement | null>(null);
 
-  // 7 × 40 Undulating Sine-Wave Glyph Matrix with Pointer Wave Damping & Spring Morphing
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const hero = heroRef.current;
-    if (!canvas || !hero) return;
+  const totalCerts = CERTS.length;
+  const circumference = 2 * Math.PI * 46; // r = 46 -> ~289
 
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    );
-
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let cols = 40;
-    const rows = 7;
-    let fontSize = 16;
-    let cells: GlyphCell[] = [];
-    const pointer = { x: -9999, y: -9999, active: false };
-    let shockwave = { x: 0, y: 0, radius: -1, strength: 0 };
-    let rafId = 0;
-
-    const initMatrix = () => {
-      const rect = canvas.getBoundingClientRect();
-      width = rect.width;
-      height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      cols = width < 640 ? 20 : 40;
-      fontSize = Math.max(11, Math.min(23, (width / cols) * 0.52));
-
-      const padX = width / (cols + 1);
-      const nextCells: GlyphCell[] = [];
-      for (let r = 0; r < rows; r += 1) {
-        for (let c = 0; c < cols; c += 1) {
-          const base =
-            BASE_GLYPHS[Math.floor(Math.random() * BASE_GLYPHS.length)];
-          nextCells.push({
-            row: r,
-            col: c,
-            x: padX * (c + 1),
-            base,
-            glyph: base,
-            morphed: false,
-            disp: 0,
-            vel: 0,
-          });
-        }
-      }
-      cells = nextCells;
-    };
-
-    initMatrix();
-
-    let prevWidth = window.innerWidth;
-    const handleResize = () => {
-      if (window.innerWidth !== prevWidth) {
-        prevWidth = window.innerWidth;
-        initMatrix();
-      }
-    };
-
-    const handlePointerMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left;
-      pointer.y = e.clientY - rect.top;
-      pointer.active = true;
-    };
-
-    const handlePointerLeave = () => {
-      pointer.active = false;
-      pointer.x = -9999;
-      pointer.y = -9999;
-    };
-
-    const handlePointerDown = (e: PointerEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (target?.closest("a, button")) return;
-      const rect = canvas.getBoundingClientRect();
-      shockwave = {
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-        radius: 1,
-        strength: 1,
-      };
-      pointer.x = shockwave.x;
-      pointer.y = shockwave.y;
-      pointer.active = true;
-      playPop(0.4);
-    };
-
-    const render = (time: number) => {
-      ctx.clearRect(0, 0, width, height);
-
-      const fontMono =
-        getComputedStyle(document.documentElement)
-          .getPropertyValue("--font-plex-mono")
-          .trim() || "IBM Plex Mono";
-      ctx.font = `500 ${fontSize.toFixed(1)}px ${fontMono}, monospace`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-
-      const rowSpacing = Math.min(height * 0.09, 72);
-      const centerY = height * 0.5;
-      const amplitude = Math.min(height * 0.055, 46);
-      const calm = reducedMotion.matches;
-
-      if (shockwave.radius > 0) {
-        shockwave.radius += 14;
-        shockwave.strength *= 0.94;
-        if (shockwave.strength < 0.03) {
-          shockwave.radius = -1;
-        }
-      }
-
-      for (let i = 0; i < cells.length; i += 1) {
-        const cell = cells[i];
-        const rowOffset = (cell.row - (rows - 1) / 2) * rowSpacing;
-        const rawWave = calm
-          ? 0
-          : Math.sin(cell.x * 0.006 + time * 0.00075 + cell.row * 0.7) *
-            amplitude;
-
-        const approxY = centerY + rowOffset + rawWave;
-        const dist = pointer.active
-          ? Math.hypot(cell.x - pointer.x, approxY - pointer.y)
-          : 9999;
-
-        // Flatten sine wave smoothly near pointer
-        const waveDamp = pointer.active
-          ? Math.max(0.12, Math.min(1, (dist - 60) / 340))
-          : 1;
-        const baseWaveY = centerY + rowOffset + rawWave * waveDamp;
-
-        let targetDisp = 0;
-        let alpha = 0.42;
-        let isNear = false;
-
-        if (dist < 200) {
-          isNear = true;
-          const dir = baseWaveY >= pointer.y ? 1 : -1;
-          targetDisp = dir * (1 - dist / 200) * 30;
-          alpha = 0.95;
-
-          if (!calm && Math.random() < 0.07) {
-            cell.glyph =
-              MORPH_GLYPHS[Math.floor(Math.random() * MORPH_GLYPHS.length)];
-            cell.morphed = true;
-          }
-        } else if (cell.morphed && Math.random() < 0.2) {
-          cell.glyph = cell.base;
-          cell.morphed = false;
-        }
-
-        // Radial click/tap shockwave impulse across matrix
-        if (shockwave.radius > 0) {
-          const sDist = Math.hypot(
-            cell.x - shockwave.x,
-            baseWaveY - shockwave.y
-          );
-          const ringDelta = Math.abs(sDist - shockwave.radius);
-          if (ringDelta < 55) {
-            const waveForce = (1 - ringDelta / 55) * shockwave.strength;
-            targetDisp +=
-              (baseWaveY >= shockwave.y ? 1 : -1) * waveForce * 34;
-            alpha = Math.max(alpha, 0.42 + waveForce * 0.55);
-            if (Math.random() < 0.25) {
-              cell.glyph =
-                MORPH_GLYPHS[Math.floor(Math.random() * MORPH_GLYPHS.length)];
-              cell.morphed = true;
-            }
-          }
-        }
-
-        cell.vel += (targetDisp - cell.disp) * 0.085;
-        cell.vel *= 0.88;
-        cell.disp += cell.vel;
-
-        ctx.globalAlpha = alpha;
-        ctx.fillStyle = cell.morphed && isNear ? "#2438e8" : "#0a0a0a";
-        ctx.fillText(cell.glyph, cell.x, baseWaveY + cell.disp);
-      }
-
-      ctx.globalAlpha = 1;
-      rafId = window.requestAnimationFrame(render);
-    };
-
-    window.addEventListener("resize", handleResize, { passive: true });
-    hero.addEventListener("pointermove", handlePointerMove, { passive: true });
-    hero.addEventListener("pointerleave", handlePointerLeave, {
-      passive: true,
-    });
-    hero.addEventListener("pointerdown", handlePointerDown, { passive: true });
-    rafId = window.requestAnimationFrame(render);
-
-    return () => {
-      window.removeEventListener("resize", handleResize);
-      hero.removeEventListener("pointermove", handlePointerMove);
-      hero.removeEventListener("pointerleave", handlePointerLeave);
-      hero.removeEventListener("pointerdown", handlePointerDown);
-      window.cancelAnimationFrame(rafId);
-    };
-  }, []);
-
-  // Hero Headline Entrance + Section 02 Manifesto Horizontal Scrub
   useGSAP(
     () => {
       const reducedMotion = window.matchMedia(
         "(prefers-reduced-motion: reduce)"
       ).matches;
-      if (reducedMotion) return;
-
-      if (headlineRef.current) {
-        gsap.fromTo(
-          headlineRef.current,
-          { y: 68, opacity: 0 },
-          { y: 0, opacity: 1, duration: 1.1, ease: "power4.out", delay: 0.14 }
-        );
+      if (reducedMotion) {
+        if (ringCircleRef.current) {
+          ringCircleRef.current.style.strokeDashoffset = `${
+            circumference * 0.22
+          }`;
+        }
+        if (certCountRef.current) {
+          certCountRef.current.textContent = String(totalCerts);
+        }
+        return;
       }
 
-      if (sublineRef.current) {
-        gsap.fromTo(
-          sublineRef.current,
-          { y: 24, opacity: 0 },
-          { y: 0, opacity: 1, duration: 0.9, ease: "power3.out", delay: 0.35 }
-        );
-      }
+      // Pinned Hero Scroll Choreography matching 00:00 - 00:09 of reference video
+      if (
+        pinTrackRef.current &&
+        greetingRef.current &&
+        blueStageRef.current &&
+        phoneMockRef.current
+      ) {
+        const counterObj = { val: 0 };
 
-      if (manifestoRef.current) {
-        const lines = gsap.utils.toArray<HTMLElement>("[data-manifesto-line]");
         const tl = gsap.timeline({
           scrollTrigger: {
-            trigger: manifestoRef.current,
+            trigger: pinTrackRef.current,
             start: "top top",
             end: "bottom bottom",
-            scrub: 0.6,
+            scrub: 0.65,
           },
         });
 
-        lines.forEach((line, idx) => {
-          const offsetVw = Number(line.dataset.offsetVw || "0");
-          const fade = line.dataset.fade === "true";
-          tl.fromTo(
-            line,
+        // Step 1: Blur & scale down greeting while Royal Blue Stage rises up
+        tl.to(
+          greetingRef.current,
+          {
+            scale: 0.9,
+            opacity: 0.08,
+            filter: "blur(12px)",
+            duration: 1,
+            ease: "power2.inOut",
+          },
+          0
+        )
+          .fromTo(
+            blueStageRef.current,
+            { yPercent: 102, scale: 0.94 },
+            { yPercent: 0, scale: 1, duration: 1.15, ease: "power3.out" },
+            0.08
+          )
+          // Step 2: Phone mockup rises into center stage
+          .fromTo(
+            phoneMockRef.current,
+            { y: 180, opacity: 0, scale: 0.92 },
+            { y: 0, opacity: 1, scale: 1, duration: 0.9, ease: "power3.out" },
+            0.75
+          )
+          // Step 3: Animate SVG circular progress ring & count 0 -> 12
+          .fromTo(
+            ringCircleRef.current,
+            { strokeDashoffset: circumference },
             {
-              x: `${offsetVw}vw`,
-              opacity: fade ? 0.12 : 1,
-            },
-            {
-              x: "0vw",
-              opacity: 1,
-              ease: "power2.out",
+              strokeDashoffset: circumference * 0.22,
               duration: 1,
+              ease: "power2.out",
             },
-            idx * 0.18
+            1.2
+          )
+          .to(
+            counterObj,
+            {
+              val: totalCerts,
+              duration: 1,
+              ease: "power2.out",
+              onUpdate: () => {
+                if (certCountRef.current) {
+                  certCountRef.current.textContent = String(
+                    Math.round(counterObj.val)
+                  );
+                }
+              },
+            },
+            1.2
+          )
+          // Step 4: Pop floating glass pills, left editorial copy & right display name
+          .fromTo(
+            [pillTopLeftRef.current, pillBottomRightRef.current],
+            { opacity: 0, scale: 0.84, y: 18 },
+            {
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              stagger: 0.15,
+              duration: 0.7,
+              ease: "back.out(1.4)",
+            },
+            1.45
+          )
+          .fromTo(
+            [leftCopyRef.current, rightNameRef.current],
+            { opacity: 0, y: 26 },
+            {
+              opacity: 1,
+              y: 0,
+              stagger: 0.12,
+              duration: 0.75,
+              ease: "power3.out",
+            },
+            1.55
+          )
+          // Hold stage cleanly for viewer to read before unpinning
+          .to({}, { duration: 0.85 });
+      }
+
+      // Word-by-word Scroll Illumination in About Section (00:12 - 00:14)
+      if (bioContainerRef.current) {
+        const words =
+          bioContainerRef.current.querySelectorAll<HTMLElement>(
+            "[data-bio-word]"
           );
-        });
+        if (words.length > 0) {
+          gsap.fromTo(
+            words,
+            { opacity: 0.24 },
+            {
+              opacity: 1,
+              stagger: 0.03,
+              ease: "none",
+              scrollTrigger: {
+                trigger: bioContainerRef.current,
+                start: "top 82%",
+                end: "bottom 52%",
+                scrub: 0.4,
+              },
+            }
+          );
+        }
       }
     },
-    { scope: wrapperRef }
+    { scope: rootRef }
   );
 
-  return (
-    <div ref={wrapperRef}>
-      {/* SECTION 01 — HERO (7 × 40 WAVE GLYPH MATRIX + DIFFERENCE SERIF) */}
-      <section
-        id="hero"
-        ref={heroRef}
-        className="relative h-[100svh] min-h-[600px] w-full overflow-hidden bg-[#f2f0e9] select-none"
+  const renderWords = (text: string, prefix: string) =>
+    text.split(" ").map((word, idx) => (
+      <span
+        key={`${prefix}-${idx}`}
+        data-bio-word=""
+        className="inline-block mr-[0.3em] transition-opacity"
       >
-        <canvas
-          ref={canvasRef}
-          aria-hidden="true"
-          className="absolute inset-0 h-full w-full touch-pan-y"
-        />
+        {word}
+      </span>
+    ));
 
-        {/* Corner Micro-Labels */}
-        <div className="micro-label pointer-events-none absolute top-20 left-6 md:left-10">
-          01 — Identity Field
-        </div>
-        <div className="micro-label pointer-events-none absolute top-20 right-6 text-right md:right-10">
-          7 × 40 Matrix
-        </div>
-        <div className="micro-label pointer-events-none absolute bottom-24 left-6 hidden md:block md:left-10">
-          Full Stack · Backend · MikroTik
-        </div>
-        <a
-          href={PROFILE.cvPath}
-          download
-          onPointerEnter={() => playTick()}
-          onClick={() => playSwitch()}
-          className="micro-label absolute right-6 bottom-8 md:right-10 md:bottom-24 underline-offset-4 hover:underline"
-        >
-          Unduh CV ↗
-        </a>
-
-        {/* Difference-Blended Playfair Display Centerpiece */}
-        <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
-          <h1
-            ref={headlineRef}
-            style={{
-              fontSize: "clamp(54px, 12.6vw, 204px)",
-              mixBlendMode: "difference",
-            }}
-            className="font-display font-bold leading-[0.92] tracking-tight text-[#f2f0e9]"
-          >
-            Andika <span className="font-normal italic">Said</span>
-          </h1>
-
+  return (
+    <div ref={rootRef}>
+      {/* ===================================================================== */}
+      {/* SCENE 1: PINNED GREETING -> ROYAL BLUE IPHONE STAGE (00:00 - 00:09)    */}
+      {/* ===================================================================== */}
+      <section id="hero" ref={pinTrackRef} className="relative h-[310vh]">
+        <div className="sticky top-0 flex h-[100svh] w-full items-center justify-center overflow-hidden px-3 py-3 sm:px-6 sm:py-5">
+          {/* Layer 1: Initial Centered Greeting */}
           <div
-            ref={sublineRef}
-            className="mt-6 flex flex-col items-center gap-4"
+            ref={greetingRef}
+            className="mx-auto flex max-w-4xl flex-col items-center px-4 text-center will-change-transform"
           >
-            <p className="max-w-md font-sans text-xs sm:text-sm tracking-wide text-[#0a0a0a]/65">
-              Full Stack Developer — Web Systems, Backend &amp; Jaringan
-              MikroTik
+            <h1 className="font-display text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-6xl md:text-7xl">
+              <span className="block text-[var(--ink)]">
+                Selamat datang di portofolio
+              </span>
+              <span className="mt-1 block bg-gradient-to-r from-slate-200 via-blue-200 to-slate-400 bg-clip-text text-transparent">
+                Andika Said.
+              </span>
+            </h1>
+
+            <p className="mt-6 max-w-xl text-sm leading-relaxed text-[var(--muted)] sm:text-base md:text-lg">
+              Full Stack Developer lulusan D3 Manajemen Informatika Politeknik
+              Astra, fokus membangun sistem web, backend enterprise, DSS, dan
+              infrastruktur jaringan.
             </p>
+
+            <div className="mt-12 flex flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.26em] text-[var(--muted)]">
+              <span>SCROLL UNTUK MENJELAJAH</span>
+              <ChevronDown className="h-4 w-4 animate-bounce text-blue-400" />
+            </div>
+          </div>
+
+          {/* Layer 2: Rising Royal Blue Showcase Card */}
+          <div
+            ref={blueStageRef}
+            className="absolute inset-2.5 sm:inset-5 flex items-center justify-center overflow-hidden rounded-[26px] sm:rounded-[34px] border border-blue-300/15 bg-gradient-to-br from-[#132F78] via-[#0D2156] to-[#071232] px-5 py-8 shadow-[0_30px_90px_rgba(0,0,0,0.65)] will-change-transform"
+          >
+            {/* Subtle Ambient Stage Glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(59,130,246,0.24),transparent_65%)]"
+            />
+
+            <div className="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-8 lg:grid-cols-12">
+              {/* Left Stage Copy */}
+              <div
+                ref={leftCopyRef}
+                className="hidden lg:col-span-4 lg:flex lg:flex-col lg:pr-4 text-white"
+              >
+                <h2 className="font-display text-3xl xl:text-4xl font-extrabold leading-[1.15] tracking-tight">
+                  Full-stack, dari sistem ke jaringan.
+                </h2>
+                <p className="mt-4 text-sm xl:text-base leading-relaxed text-blue-100/80">
+                  Lulusan Politeknik Astra yang merancang fondasi kuat di{" "}
+                  <strong className="font-semibold text-white">
+                    Next.js, .NET MVC, Python, dan SQL Server
+                  </strong>
+                  , sekaligus tersertifikasi resmi pada manajemen jaringan{" "}
+                  <strong className="font-semibold text-white">
+                    MikroTik RouterOS
+                  </strong>
+                  .
+                </p>
+              </div>
+
+              {/* Center iPhone Dynamic Island Mockup + Floating Glass Callouts */}
+              <div className="relative mx-auto flex items-center justify-center lg:col-span-4">
+                {/* Top-Left Floating Glass Callout */}
+                <div
+                  ref={pillTopLeftRef}
+                  className="absolute -top-3 -left-6 sm:-left-28 z-30 flex items-center gap-3 rounded-2xl border border-blue-200/20 bg-[#1B3168]/80 px-3.5 py-2.5 text-white shadow-2xl backdrop-blur-xl will-change-transform"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-blue-500/25 text-blue-300">
+                    <GraduationCap className="h-4 w-4" />
+                  </span>
+                  <div className="text-left">
+                    <p className="text-[11px] font-bold leading-tight">
+                      D3 Manajemen Informatika
+                    </p>
+                    <p className="text-[10px] text-blue-200/75">
+                      Politeknik Astra (ASTRAtech)
+                    </p>
+                  </div>
+                </div>
+
+                {/* Bottom-Right Floating Glass Callout */}
+                <div
+                  ref={pillBottomRightRef}
+                  className="absolute -right-6 bottom-8 sm:-right-28 z-30 flex items-center gap-3 rounded-2xl border border-blue-200/20 bg-[#162754]/85 px-3.5 py-2.5 text-white shadow-2xl backdrop-blur-xl will-change-transform"
+                >
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-indigo-500/25 text-indigo-300">
+                    <Cpu className="h-4 w-4" />
+                  </span>
+                  <div className="text-left">
+                    <p className="text-[11px] font-bold leading-tight">
+                      MTCNA Certified
+                    </p>
+                    <p className="text-[10px] text-blue-200/75">
+                      MikroTik · 2512NA1105
+                    </p>
+                  </div>
+                </div>
+
+                {/* iPhone Chassis */}
+                <div
+                  ref={phoneMockRef}
+                  className="relative z-20 w-[262px] sm:w-[292px] rounded-[42px] border-[5px] border-[#253047] bg-[#0A101D] p-4 text-white shadow-[0_28px_70px_rgba(0,0,0,0.75)] will-change-transform"
+                >
+                  {/* Dynamic Island */}
+                  <div className="mx-auto mb-4 h-5 w-24 rounded-full bg-black" />
+
+                  {/* App Header inside Phone */}
+                  <div className="flex items-center justify-between px-1">
+                    <div>
+                      <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-slate-400">
+                        PORTOFOLIO
+                      </p>
+                      <p className="font-display text-base font-bold text-white">
+                        Perjalananku
+                      </p>
+                    </div>
+                    <div className="relative h-8 w-8 overflow-hidden rounded-full border border-white/20">
+                      <Image
+                        src={PROFILE.avatarPath}
+                        alt={PROFILE.name}
+                        fill
+                        sizes="32px"
+                        className="object-cover object-[50%_20%]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Circular Animated Ring Counter */}
+                  <div className="relative my-5 flex items-center justify-center">
+                    <svg
+                      className="h-32 w-32 -rotate-90"
+                      viewBox="0 0 112 112"
+                    >
+                      <circle
+                        cx="56"
+                        cy="56"
+                        r="46"
+                        fill="none"
+                        stroke="rgba(148,163,184,0.14)"
+                        strokeWidth="8"
+                      />
+                      <circle
+                        ref={ringCircleRef}
+                        cx="56"
+                        cy="56"
+                        r="46"
+                        fill="none"
+                        stroke="#3B82F6"
+                        strokeWidth="8"
+                        strokeLinecap="round"
+                        strokeDasharray={circumference}
+                        strokeDashoffset={circumference}
+                      />
+                    </svg>
+                    <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
+                      <span
+                        ref={certCountRef}
+                        className="font-display text-2xl font-extrabold text-white"
+                      >
+                        0
+                      </span>
+                      <span className="font-mono text-[8px] uppercase tracking-[0.2em] text-slate-400">
+                        SERTIFIKAT
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* 3 Stack Cards inside Phone */}
+                  <div className="space-y-2.5">
+                    <div className="flex items-center gap-3 rounded-2xl border border-white/8 bg-[#111A2E] px-3 py-2.5">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                        <Check className="h-3.5 w-3.5" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-bold leading-tight">
+                          Python &amp; Next.js
+                        </p>
+                        <p className="text-[10px] text-slate-400">
+                          Full-Stack &amp; DSS
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 rounded-2xl border border-white/8 bg-[#111A2E] px-3 py-2.5">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-blue-500/15 text-blue-400">
+                        <Gauge className="h-3.5 w-3.5" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-bold leading-tight">
+                          .NET MVC &amp; SQL Server
+                        </p>
+                        <p className="text-[10px] text-slate-400">
+                          Backend Enterprise
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-3 rounded-2xl border border-white/8 bg-[#111A2E] px-3 py-2.5">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-indigo-500/15 text-indigo-300">
+                        <Code2 className="h-3.5 w-3.5" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-bold leading-tight">
+                          MikroTik RouterOS
+                        </p>
+                        <p className="text-[10px] text-slate-400">
+                          Routing, Firewall &amp; VLAN
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Bottom Home Indicator */}
+                  <div className="mx-auto mt-4 h-1 w-24 rounded-full bg-white/25" />
+                </div>
+              </div>
+
+              {/* Right Giant Metallic Display Name */}
+              <div
+                ref={rightNameRef}
+                className="text-center lg:col-span-4 lg:text-right"
+              >
+                <span className="font-display text-4xl sm:text-6xl xl:text-7xl font-extrabold tracking-tight bg-gradient-to-b from-white via-slate-200 to-slate-400 bg-clip-text text-transparent select-none">
+                  ANDIKA
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ===================================================================== */}
+      {/* QUICK CTA BAR + DUAL OPPOSING KINETIC MARQUEE (00:09.5 - 00:11.5)     */}
+      {/* ===================================================================== */}
+      <div className="relative overflow-hidden py-12">
+        <div className="mx-auto flex flex-col items-center justify-center gap-4 px-4 text-center">
+          <p className="text-xs text-[var(--muted)]">
+            Unduh dokumen lengkap atau mulai diskusi proyek.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <a
+              href={PROFILE.cvPath}
+              download
+              onPointerEnter={() => playTick()}
+              onClick={() => playSwitch()}
+              className="inline-flex items-center gap-2.5 rounded-2xl bg-white px-6 py-3 text-xs font-bold text-slate-950 shadow-lg transition-transform hover:-translate-y-0.5"
+            >
+              <Download className="h-4 w-4" />
+              <span>Download CV</span>
+            </a>
+
+            <a
+              href="#kontak"
+              onPointerEnter={() => playTick()}
+              onClick={() => playSwitch()}
+              className="inline-flex items-center gap-2.5 rounded-2xl border border-[var(--border)] bg-[var(--card)] px-6 py-3 text-xs font-bold text-[var(--ink)] transition-colors hover:border-blue-400/50"
+            >
+              <Send className="h-3.5 w-3.5 text-blue-400" />
+              <span>Hire Me</span>
+            </a>
           </div>
         </div>
 
-        {/* Bottom Center Scroll Pulse */}
-        <a
-          href="#proyek"
-          aria-label="Scroll ke Proyek"
-          onPointerEnter={() => playTick()}
-          className="absolute bottom-6 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2.5"
-        >
-          <span className="micro-label">Scroll</span>
-          <span aria-hidden="true" className="scroll-line" />
-        </a>
-      </section>
-
-      {/* SECTION 02 — STICKY KINETIC PROFILE MANIFESTO */}
-      <section
-        id="profil"
-        ref={manifestoRef}
-        className="relative h-[185vh] bg-[#f2f0e9] border-t border-[#0a0a0a]/10"
-      >
-        <div className="sticky top-0 flex h-screen flex-col justify-center overflow-hidden px-6 md:px-16 lg:px-24">
-          <p className="micro-label mb-10 md:mb-14">02 — Profil</p>
-
-          <div className="space-y-1.5 md:space-y-2">
-            {MANIFESTO_LINES.map((line) => (
-              <p
-                key={line.text}
-                data-manifesto-line=""
-                data-offset-vw={line.offsetVw}
-                data-fade={"fadeIn" in line && line.fadeIn ? "true" : "false"}
-                style={{ fontSize: "clamp(23px, 4.4vw, 72px)" }}
-                className={`font-display leading-[1.08] tracking-tight text-[#0a0a0a] sm:whitespace-nowrap will-change-transform ${
-                  line.italic ? "font-normal italic text-[#2438e8]" : "font-medium"
-                }`}
-              >
-                {line.text}
-              </p>
+        {/* Dual Opposing Kinetic Marquee */}
+        <div aria-hidden="true" className="mt-14 space-y-2 select-none">
+          <div className="animate-marquee-left">
+            {[0, 1].map((dup) => (
+              <div key={`r1-${dup}`} className="flex shrink-0 items-center">
+                {MARQUEE_ROW_1.map((item) => (
+                  <span
+                    key={`${dup}-${item}`}
+                    className="mx-5 font-display text-4xl sm:text-6xl font-extrabold tracking-tight text-[var(--ink)]"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
             ))}
           </div>
 
-          <p className="micro-label mt-10 self-end md:mt-14">
-            D3 Manajemen Informatika · Politeknik Astra · MTCNA
-          </p>
+          <div className="animate-marquee-right">
+            {[0, 1].map((dup) => (
+              <div key={`r2-${dup}`} className="flex shrink-0 items-center">
+                {MARQUEE_ROW_2.map((item) => (
+                  <span
+                    key={`${dup}-${item}`}
+                    className="text-stroke-outline mx-5 font-display text-4xl sm:text-6xl font-extrabold tracking-tight"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* ===================================================================== */}
+      {/* SCENE 2: ABOUT SECTION WITH PORTRAIT PHOTO & WORD REVEAL (00:12-00:15)*/}
+      {/* ===================================================================== */}
+      <section
+        id="tentang"
+        className="relative mx-auto w-full max-w-6xl px-5 py-20 sm:px-8 md:py-28"
+      >
+        <h2 className="max-w-xl font-display text-3xl font-extrabold leading-tight tracking-tight text-[var(--ink)] sm:text-5xl">
+          Mengubah kebutuhan menjadi sistem yang rapi
+        </h2>
+
+        <div className="mt-12 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-14">
+          {/* Left Column: Main Suit Portrait + Overlapping Inset Mobile Frame */}
+          <div className="relative mx-auto w-full max-w-md lg:col-span-5">
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-[var(--border)] bg-[var(--card)] shadow-2xl">
+              <Image
+                src={PROFILE.avatarPath}
+                alt={PROFILE.name}
+                fill
+                priority
+                sizes="(max-width: 1024px) 90vw, 420px"
+                className="object-cover object-[50%_18%]"
+              />
+            </div>
+
+            {/* Overlapping Mini Phone Frame at Bottom-Right (matching 00:13) */}
+            <div className="absolute -right-3 -bottom-6 sm:-right-6 w-32 sm:w-40 overflow-hidden rounded-[22px] border-[4px] border-[#0D162B] bg-[#0B1220] shadow-[0_20px_50px_rgba(0,0,0,0.7)]">
+              <div className="mx-auto mt-1.5 h-2.5 w-12 rounded-full bg-black" />
+              <div className="relative mt-1.5 aspect-[3/4] w-full overflow-hidden">
+                <Image
+                  src={PROFILE.avatarPath}
+                  alt={`${PROFILE.name} closeup`}
+                  fill
+                  sizes="160px"
+                  className="object-cover object-[50%_15%] scale-110"
+                />
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent p-2.5">
+                  <p className="font-mono text-[9px] font-semibold text-cyan-300">
+                    MTCNA · ASTech
+                  </p>
+                  <p className="text-[10px] font-bold text-white">
+                    Bekasi, ID
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Avatar Header + Scroll Word Illumination + Info Grid */}
+          <div className="lg:col-span-7 space-y-7">
+            <div className="flex items-center gap-3.5">
+              <div className="relative h-12 w-12 shrink-0 overflow-hidden rounded-full border border-blue-400/30">
+                <Image
+                  src={PROFILE.avatarPath}
+                  alt={PROFILE.name}
+                  fill
+                  sizes="48px"
+                  className="object-cover object-[50%_18%]"
+                />
+              </div>
+              <div>
+                <h3 className="font-display text-base font-bold text-[var(--ink)]">
+                  {PROFILE.name}
+                </h3>
+                <p className="text-xs text-[var(--muted)]">
+                  {PROFILE.education}
+                </p>
+              </div>
+            </div>
+
+            {/* Word-by-word Scroll Illuminated Narrative */}
+            <div
+              ref={bioContainerRef}
+              className="space-y-4 text-base sm:text-lg font-medium leading-relaxed text-[var(--ink)]"
+            >
+              <p>{renderWords(BIO_PARAGRAPH_1, "p1")}</p>
+              <p>{renderWords(BIO_PARAGRAPH_2, "p2")}</p>
+            </div>
+
+            {/* 2x2 Metadata Grid */}
+            <div className="grid grid-cols-1 gap-4 border-t border-b border-[var(--border)] py-5 sm:grid-cols-2">
+              <div>
+                <p className="text-[11px] text-[var(--muted)]">Nama</p>
+                <p className="mt-0.5 text-sm font-semibold text-[var(--ink)]">
+                  {PROFILE.name}
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] text-[var(--muted)]">Pendidikan</p>
+                <p className="mt-0.5 text-sm font-semibold text-[var(--ink)]">
+                  D3 Manajemen Informatika, Politeknik Astra
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] text-[var(--muted)]">Email</p>
+                <p className="mt-0.5 text-sm font-semibold text-[var(--ink)]">
+                  {PROFILE.email}
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] text-[var(--muted)]">Lokasi</p>
+                <p className="mt-0.5 text-sm font-semibold text-[var(--ink)]">
+                  Bekasi, Jawa Barat
+                </p>
+              </div>
+            </div>
+
+            {/* Mini Vertical Status Highlights */}
+            <div className="relative space-y-5 pl-5 before:absolute before:top-2 before:bottom-2 before:left-[5px] before:w-px before:bg-[var(--border)]">
+              {QUICK_JOURNEY.map((j) => (
+                <div key={j.title} className="relative">
+                  <span
+                    className={`absolute top-1.5 -left-[18px] h-2.5 w-2.5 rounded-full ${j.accent}`}
+                  />
+                  <p className="font-mono text-[11px] text-blue-400">
+                    {j.period}
+                  </p>
+                  <p className="text-sm font-bold text-[var(--ink)]">
+                    {j.title}
+                  </p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-[var(--muted)]">
+                    {j.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-1">
+              <a
+                href={PROFILE.cvPath}
+                download
+                onPointerEnter={() => playTick()}
+                onClick={() => playSwitch()}
+                className="inline-flex items-center gap-2.5 rounded-full bg-white px-6 py-3 text-xs font-bold text-slate-950 shadow-lg transition-transform hover:-translate-y-0.5"
+              >
+                <Download className="h-4 w-4" />
+                <span>Download Resume</span>
+              </a>
+            </div>
+          </div>
         </div>
       </section>
     </div>

@@ -77,6 +77,7 @@ export interface ProfileData {
   education: string;
   email: string;
   cvPath: string;
+  avatarPath: string;
   siteUrl: string;
   marquee: string[];
   socials: SocialLink[];
@@ -91,6 +92,7 @@ export const PROFILE: ProfileData = {
   education: "D3 Manajemen Informatika · Politeknik Astra",
   email: "andikasaid88@gmail.com",
   cvPath: "/CV Andika Said CDC.pdf",
+  avatarPath: "/assets/profile-andika.jpg",
   siteUrl: "https://andikasaid.github.io/",
   marquee: [
     "Next.js",
